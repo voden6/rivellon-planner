@@ -40,7 +40,8 @@
 **Skills**
 - Every learnable skill and spell, with AP, Source cost, cooldown, memory cost and requirements.
 - A live memory counter and a check that flags anything your build can't use.
-- **Skill books:** every book your build needs from level 1 to 22 and each way to get it: buy it, combine two books, or combine a blank book with a scroll. Or pick two books you have and see what they make.
+- **Skill books:** every book your build needs and how to get it, plus a grid of all 48 skills you can make by combining two books.
+- **Why these picks:** what each skill, ability, talent and attribute is for in your build, and when to use each skill.
 - **My skills** lists what to get next, the level you need, and whether to buy or craft the book.
 - The level each skill book starts appearing, so no build tells you to learn a skill before you can get it.
 
