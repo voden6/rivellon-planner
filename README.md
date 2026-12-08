@@ -40,7 +40,7 @@
 **Skills**
 - Every learnable skill and spell, with AP, Source cost, cooldown, memory cost and requirements.
 - A live memory counter and a check that flags anything your build can't use.
-- **Crafting bench:** pick two skill books and see both skills they can make, whether you can use them, and where to buy the books. Covers all 48 crafted skills, with your build's first.
+- **Skill books:** every book your build needs from level 1 to 22 and each way to get it: buy it, combine two books, or combine a blank book with a scroll. A bench shows what any two books make.
 - **My skills** lists what to get next, the level you need, and whether to buy or craft the book.
 - The level each skill book starts appearing, so no build tells you to learn a skill before you can get it.
 

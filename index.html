@@ -281,7 +281,7 @@ a{color:var(--accent)}
 .glv{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
 .glv-n{font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:2px}
 .glv-b div{font-size:14px;margin:2px 0;line-height:1.4}
-.gk{display:inline-block;min-width:92px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.gk{display:inline-block;min-width:92px;padding-right:10px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 .gnote{color:var(--muted);font-size:13px}
 .gsrc{font-style:normal;font-size:11px;color:var(--src);border:1px solid currentColor;border-radius:4px;padding:0 4px}
 @media (max-width:760px){ .gk{display:block;min-width:0;margin-top:4px} }
@@ -377,7 +377,15 @@ header.top h1{font-size:26px;line-height:1.1}
 .bres-h{display:flex;gap:12px;align-items:center}.bres-h h3{font-size:20px;line-height:1.15}.bres-h small{color:var(--muted);font-size:13px}.bres-h svg,.bres-h img{flex-shrink:0;border-radius:8px}
 .bres .good{color:var(--good);font-weight:700}.bres .warn{color:var(--warn);font-weight:700}
 .srcb{margin-top:10px;font-size:14px}.srcb summary{cursor:pointer;color:var(--accent);padding:4px 0}.srcb p{margin:4px 0 0;font-size:13px}
-.bfind{margin-top:16px;max-width:360px}
+.bfind{margin:14px 0;max-width:360px}
+.blist{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px}
+.bsk{display:flex;gap:10px;align-items:center;min-height:52px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);cursor:pointer;text-align:left;min-width:0}
+.bsk:hover{border-color:var(--accent)}.bsk[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.bsk svg,.bsk img{flex-shrink:0;width:36px;height:36px;border-radius:7px}.bsk span{min-width:0}.bsk b{display:block;font-size:14px;line-height:1.2}.bsk small{font-size:12.5px;color:var(--muted)}.bsk.have small{color:var(--good)}
+.bcard{scroll-margin-top:70px;scroll-margin-bottom:16px}
+.ways{list-style:none;margin:12px 0 0;padding:0}.ways li{padding:10px 0;border-top:1px solid var(--line)}.ways li>b{display:block;margin-bottom:4px}.ways small{display:block;font-size:13.5px;color:var(--muted)}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0}.eq>span{display:inline-flex;align-items:center;gap:8px}.eq i{font-style:normal;color:var(--accent);font-size:20px}.eq .stile{width:26px;height:26px;padding:4px}
+.acth{margin-top:22px}.acth small{font-family:var(--body);font-weight:400;font-size:14px;color:var(--muted);margin-left:6px}
 .glv{grid-template-columns:72px minmax(0,1fr)}
 .glv-n b{display:block}
 .glv.next{border:1px solid var(--accent);border-radius:10px;padding:12px;background:var(--panel-2);margin-bottom:8px}
@@ -397,9 +405,9 @@ footer .fmore{font-size:13px}
   .bks{grid-template-columns:repeat(3,minmax(0,1fr))}
   .bk{flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;font-size:12px;text-align:center}.bk span{max-width:100%;overflow-wrap:anywhere;line-height:1.2}
   .bside:first-child .bks{grid-template-columns:repeat(2,minmax(0,1fr))}.bside:first-child .bk{flex-direction:row;justify-content:flex-start;gap:8px;padding:5px 8px;font-size:14px;text-align:left}
+  .blist{grid-template-columns:repeat(2,minmax(0,1fr))}.bsk{padding:6px;gap:8px}.bsk b{font-size:13px}
   .bres{scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom))}
   .bside h3{margin-bottom:4px;font-size:16px}.bplus{font-size:24px}
-  #bench .fgroup .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#bench .fgroup .chip{flex-shrink:0}
   .memrow{flex-wrap:nowrap}.memrow .membar{flex:1 1 40px}.memrow>*{white-space:nowrap}
   .bouts{grid-template-columns:minmax(0,1fr)}
   .glv{grid-template-columns:58px minmax(0,1fr)}
@@ -532,14 +540,14 @@ footer .fmore{font-size:13px}
       </section>
 
       <section class="step" id="stepGuide">
-        <div class="chips scrollx" id="guideActs"></div>
+        <div class="chips scrollx" id="guideActs" data-sub="guide:gear guide:sum"></div>
         <details class="fmore" data-sub="guide:gear"><summary>Share gear with teammates</summary><div class="row" id="guideMates"></div></details>
         <div id="guideBody" style="margin-top:12px"></div>
       </section>
 
       <footer>
         <details class="fmore"><summary>About the data</summary>Hover (or tap) anything for its full details. Skills and unique items are read from the stat files in your own DOS2 install: names, AP, Source cost, cooldown, memory, requirements, descriptions and item bonuses. Damage is shown as a percentage of base damage because the real number depends on level and gear. Item attribute bonuses are the base values; the game raises them a little with item level. Talents come from the wikis because they aren't in the stat files. Icons are original glyphs unless you import your own from the game files.
-        <div class="note" style="margin-top:8px">Version 2026-12-07</div></details>
+        <div class="note" style="margin-top:8px">Version 2026-12-07b</div></details>
       </footer>
     </main>
 
@@ -636,6 +644,10 @@ function reqMet(s,get){ return s.reqs.every(([k,l])=>get(k)>=l); }
 const sourceBooks=k=>SKILLS.filter(s=>!s.combo&&s.s===k&&s.sp).sort((a,b)=>a.blv-b.blv||a.n.localeCompare(b.n));
 function recipeText(s){ if(!s.combo) return ""; const [x,y]=s.reqs.map(q=>SCHOOLS[q[0]].n); return `${x} + ${y} book${s.sp?", at least one a Source book":""}`; }
 const craftBtn=s=>`<button type="button" class="craftlink" data-craft="${s.id}">Craft: ${recipeText(s)}</button>`;
+// Second way: a blank book of the school + that skill's scroll (104 skills; none for Huntsman, Scoundrel or Warfare).
+const BLANK={aero:"Air",geo:"Earth",pyro:"Fire",hydro:"Water",necro:"Necromancy",summon:"Summoning",poly:"Polymorph"};
+const HIGH_BLANK=new Set("Cone_SteamLance Cone_Shatter Cone_SilencingStare Projectile_InfectiousFlame Projectile_ChainHeal Projectile_AcidSpores Projectile_ChainLightning Projectile_PyroclasticEruption Projectile_Superconductor ProjectileStrike_MeteorShower Shout_GlobalCooling Shout_IceBreaker Shout_ElectricFence Shout_BlindingRadiance Shout_FireBrand Shout_NecromancerTotems Shout_SiphonPoison Shout_CloseTheDoor Shout_Apotheosis Storm_Lightning Storm_Ethereal Target_WarpInfusion Target_StripResistance Target_DemonicBargain Target_GraspOfTheStarved Target_Equalize Target_FlamingCrescendo Target_Cannibalize Teleportation_Netherswap Tornado_Air Wall_LivingWall".split(" ")), NO_SCROLL=["Target_EvasiveManeuver","Teleportation_LastRites","ProjectileStrike_HailAttack"];
+function blankBook(s){ const k=s.combo?({"Target_Fireblood":"pyro","Rain_Blood":"necro"})[s.gid]:NO_SCROLL.includes(s.gid)?null:s.s; return k&&BLANK[k]?{k,n:`${HIGH_BLANK.has(s.gid)?"High Tier ":""}Blank ${BLANK[k]} Skillbook`}:null; }
 // Fort Joy skill book traders, by school
 const BOOK_SHOP={aero:"Gawin",geo:"Maol",hydro:"Rezik",pyro:"Stingtail",necro:"Mona",summon:"Nebora",poly:"Doctor Leste",hunt:"Butter",scound:"Hilde",war:"Kalias"};
 function reqText(s){ return s.reqs.map(([k,l])=>`${SCHOOLS[k].n} ${l}`).join(" + "); }
@@ -844,7 +856,7 @@ const ARCHETYPES=[
    "poison-dart contamination fossil-strike mosquito-swarm raise-bloated-corpse impalement poison-wave bone-cage decaying-touch worm-tremor death-wish acid-spores earthquake summon-hungry-flower pyroclastic-eruption grasp-of-the-starved totems-of-the-necromancer"),
  A("bloodmancer","Blood Mage","single","int","caster","Staff",4,"No heal spells; Necromancer life steal is healing that doesn't hurt an undead.","Intelligence caster whose Necromancer spells deal physical damage, so Warfare boosts every one. Early on, finish a weak enemy, then blow up the body with Corpse Explosion (1 AP, 250% damage) for the points Executioner gives back; it also hits allies near the corpse. Raining Blood makes your Necromancer spells cheaper with Elemental Affinity, then sets up Grasp of the Starved from level 13. Blood Storm rains 12 bolts on enemies only from level 14. In Fort Joy, pick up the Gloves of Teleportation for one more physical hit.","Warfare and Necromancer mage builds from the community",
    "necro5 war10 hydro3 scound4 pyro1","int8 mem1 wit1","thief thief thief persu persu thief lucky","executioner elemaff savage torturer comeback hothead",
-   "mosquito-swarm decaying-touch raise-bloated-corpse corpse-explosion adrenaline infect raining-blood grasp-of-the-starved blood-storm bone-cage death-wish silencing-stare"),
+   "mosquito-swarm decaying-touch raise-bloated-corpse corpse-explosion adrenaline infect raining-blood haste grasp-of-the-starved blood-storm peace-of-mind bone-cage death-wish silencing-stare"),
  A("lich","Lich Summoner","summon","int","caster","Staff or wand",4,"Corpses everywhere become your army; very on-theme.","Raises corpses and conjures an Incarnate, then fills the field with bone totems.","Summoning and Necromancer combos",
    "summon9 necro8 lead6","int5 mem2 con1 wit1",CIV_MAGE,"faroutman comeback walkitoff morning elemaff",
    "conjure-incarnate raise-bloated-corpse mosquito-swarm elemental-totem raise-bone-widow farsight-infusion power-infusion death-wish dominate-mind cannibalise bone-cage door-to-eternity totems-of-the-necromancer"),
@@ -1401,12 +1413,12 @@ const FIT_TEXT={4:"Great",3:"Good",2:"Mixed",1:"Poor"};
 const RANGE_TEXT={melee:"Melee",ranged:"Ranged",caster:"Caster"};
 const STAT_TEXT={str:"Strength",fin:"Finesse",int:"Intelligence",con:"Constitution"};
 
-function spendProportional(plan,budget,cap,fillKeys){
+function spendProportional(plan,budget,cap,fillKeys,caps={}){
   const out={}; plan.forEach(([k])=>out[k]=0); let spent=0;
   const fill=(fillKeys||["persev","lead","retri","single"]).map(k=>[k,cap]);
   while(spent<budget){
     let best=null,bestR=Infinity;
-    for(const [k,tgt] of plan){ if(tgt<=0||out[k]>=Math.min(tgt,cap)) continue; const r=out[k]/tgt; if(r<bestR){bestR=r;best=k;} }
+    for(const [k,tgt] of plan){ if(tgt<=0||out[k]>=Math.min(tgt,cap,caps[k]??cap)) continue; const r=out[k]/tgt; if(r<bestR){bestR=r;best=k;} }
     if(!best){ const f=fill.find(([k])=>(out[k]||0)<cap); if(!f) break; out[f[0]]=(out[f[0]]||0)+1; spent++; continue; }
     out[best]++; spent++;
   }
@@ -1448,6 +1460,8 @@ function weaponSuits(a,slot,g){ const w=a.weapon.toLowerCase(), cat=(g.cat||"").
 // Exact order of combat ability points for builds where the order matters early: two at creation, then one a level.
 const POINT_ORDER={
   bloodmancer:"necro war hydro pyro scound necro war war war war war war hydro necro hydro war war war scound scound scound necro necro"};
+// Most Memory points the build's own skill list ever needs, beyond the free slots from levelling. More would only hold filler.
+const memNeed=a=>a.memNeed??(a.memNeed=Math.max(1,...Array.from({length:LEVELS},(_,i)=>i+1).map(L=>a.k.map(id=>SKILL_BY_ID[id]).filter(s=>s&&skillReady(s,L)).reduce((n,s)=>n+s.mem,0)-3-Math.floor(L/2))));
 // Same for the first attribute points; after these, points follow the build's usual spread.
 const ATTR_ORDER={bloodmancer:"int mem wit int int int int int int int mem"}; // second Memory point at level 5, when Infect needs the slot
 Object.entries(ATTR_ORDER).forEach(([id,o])=>{ ARCHETYPES.find(a=>a.id===id).aorder=T(o); });
@@ -1467,7 +1481,7 @@ function buildArchetype(a,L,keep){
     if(t.excl&&st.talents.includes(t.excl)) continue; if(t.party&&keep.party>t.party) continue; st.talents.push(id); }
   const ab=3+2*(L-1)+(st.combat.poly||0)+(st.talents.includes("biggerbetter")?2:0);
   // attributes top out at 40: 30 points normally, 15 with Lone Wolf; spare points go to Wits, Constitution, Memory
-  st.attrs=spendProportional(a.aw.map(([k,w])=>[k,w*10]),ab,lw?15:30,["wit","con","mem","str","fin","int"]);
+  st.attrs=spendProportional(a.aw.map(([k,w])=>[k,w*10]),ab,lw?15:30,["wit","con","mem","str","fin","int"],a.order?{mem:memNeed(a)}:{});
   if(a.aorder&&ab<=a.aorder.length) st.attrs=a.aorder.slice(0,ab).reduce((o,k)=>(o[k]=(o[k]||0)+1,o),{});
   const vb=1+CIVIL_LEVELS.filter(l=>l<=L).length; let spent=0,i=0;
   while(spent<vb && i<200){ const k=a.v[i%a.v.length]; i++; if((st.civil[k]||0)<5){st.civil[k]=(st.civil[k]||0)+1;spent++;} }
@@ -1481,7 +1495,7 @@ function buildArchetype(a,L,keep){
     const kit=weaponKit(a), caster=a.range==="caster";
     const wOk=s=>s.wreq==="DaggerWeapon"?kit.kind==="dagger":s.wreq==="ShieldWeapon"?!!kit.shield:s.wreq==="RangedWeapon"?kit.abil==="ranged":s.wreq==="MeleeWeapon"?kit.abil!=="ranged"&&!(kit.main.ranged):true;
     const rank=s=>{ const i=order.indexOf(s.reqs[0][0]); return (i<0?99:i)+(caster&&s.wreq==="MeleeWeapon"?50:0); };
-    const cand=SKILLS.filter(s=>skillReady(s,L)&&!st.skills.includes(s.id)&&!s.sp&&s.t!=="aoe"&&!(caster&&s.id==="provoke")&&wOk(s)&&order.includes(s.reqs[0][0])&&reqMet(s,k=>eff(k,st.combat[k]||0)+(gt[k]||0))&&!(undead&&SKILL_NOTES[s.id]?.u))
+    const cand=SKILLS.filter(s=>skillReady(s,L)&&s.id!=="last-rites"&&!st.skills.includes(s.id)&&!s.sp&&s.t!=="aoe"&&!(caster&&s.id==="provoke")&&wOk(s)&&order.includes(s.reqs[0][0])&&reqMet(s,k=>eff(k,st.combat[k]||0)+(gt[k]||0))&&!(undead&&SKILL_NOTES[s.id]?.u))
       .sort((x,y)=>rank(x)-rank(y)||(!!SKILL_DMG[y.id])-(!!SKILL_DMG[x.id])||(y.ap>0)-(x.ap>0));
     for(const s of cand){ if(L===1&&st.skills.length>=3) break; if(used+s.mem>memSlots) continue; st.skills.push(s.id); used+=s.mem; }
     // creation always gives three: if the rules above leave a gap, take any starter skill from the schools picked, usable ones first
@@ -2174,12 +2188,12 @@ function renderMates(){
 function renderGuide(){
   renderMates();
   const A=state.archetype&&ARCH_BY_ID[state.archetype];
-  if(!A){ $("guideActs").innerHTML=""; $("guideBody").innerHTML=`<p class="note" style="margin:0">Load an archetype from Builds first. The guide follows that build from character creation to level ${LEVELS}.</p>`; return; }
+  if(!A){ $("guideActs").innerHTML=""; $("guideBody").innerHTML=`<p class="note" style="margin:0">Pick a build from the Builds tab first. The guide follows that build from character creation to level ${LEVELS}.</p>`; return; }
   const D=guideData(A);
   if(!ui.guideAct) ui.guideAct=guideActFor(state.level).n;
   const act=ACTS.find(x=>x.n===ui.guideAct), G=guideActGear(A,act), end=D.rows[act.to-1].st;
   const got=(loadGot()[A.id])||{};
-  $("guideActs").innerHTML=ACTS.map(x=>`<button type="button" class="chip" data-guideact="${x.n}" aria-pressed="${x.n===act.n}">Act ${x.n} · ${x.name}</button>`).join("");
+  $("guideActs").innerHTML=ACTS.map(x=>`<button type="button" class="chip" data-guideact="${x.n}" aria-pressed="${x.n===act.n}">Act ${x.n}, levels ${x.from}–${x.to}</button>`).join("");
   const plus=(list,name)=>list.map(([k,v])=>`+${v} ${name[k]||k}`).join(", ");
   const startSt=act.from>1?D.rows[act.from-2].st:null;
   const gain=(k,m)=>{ const v=(end[m][k]||0)-((startSt&&startSt[m][k])||0); return v>0?` <em class="gup">+${v}</em>`:""; };
@@ -2226,7 +2240,7 @@ function renderGuide(){
   // level by level
   h+=`<p class="note">Locations come from the game's level data and the Fextralife and dos2.wiki item pages. "Exact spot not confirmed" means only the area is known.</p></div><div data-sub="guide:levels">`;
   const lvRows=[];
-  for(let L=act.from;L<=act.to;L++){ const r=D.rows[L-1]; const parts=[];
+  for(let L=1;L<=LEVELS;L++){ const r=D.rows[L-1]; const parts=[];
     if(L===1) parts.push(`<div class="gnote">Character creation. Pick these, plus your race's free talent.</div>`);
     if(r.attrs.length) parts.push(`<div><span class="gk">Attributes</span>${plus(r.attrs,ATTR_LONG)}</div>`);
     if(r.combat.length) parts.push(`<div><span class="gk">Combat</span>${plus(r.combat,COMBAT_NAME)}</div>`);
@@ -2240,37 +2254,52 @@ function renderGuide(){
     lvRows.push([L,`<div class="glv${L===state.level+1?" next":""}"><div class="glv-n">${L===state.level+1?"<b>Next</b>":""}Level ${L}</div><div class="glv-b">${parts.join("")||`<div class="gnote">Nothing new to spend.</div>`}</div></div>`]); }
   const past=lvRows.filter(x=>x[0]<=state.level), todo=lvRows.filter(x=>x[0]>state.level);
   if(past.length) h+=`<details class="fmore"${todo.length?"":" open"}><summary>${past.length>1?`Levels ${past[0][0]} to ${past[past.length-1][0]}`:`Level ${past[0][0]}`}, already reached</summary>${past.map(x=>x[1]).join("")}</details>`;
-  h+=todo.map(x=>x[1]).join("");
+  h+=todo.map(([L,x],i)=>{ const ac=ACTS.find(q=>L>=q.from&&L<=q.to); return (i===0||L===ac.from?`<h3 class="h3 acth">Act ${ac.n}: ${ac.name} <small>levels ${ac.from} to ${ac.to}</small></h3>`:"")+x; }).join("");
   h+=`<p class="note">If a trader does not have a book yet, check again after you level up.</p></div>`;
   $("guideBody").innerHTML=h; applySubs();
 }
 // ---- My skills: what you have, then what to get next
 function nextSkills(){ const A=state.archetype&&ARCH_BY_ID[state.archetype]; if(!A) return []; const D=guideData(A), now=D.rows[state.level-1].st.skills, seen=new Set(state.skills), out=[];
   D.rows.forEach(r=>r.learn.forEach(id=>{ if(seen.has(id)||(r.L<=state.level&&!now.includes(id))) return; seen.add(id); out.push([Math.max(r.L,state.level),SKILL_BY_ID[id]]); })); return out.sort((x,y)=>x[0]-y[0]); }
-function renderMySkills(card){ const mem=state.skills.map(id=>SKILL_BY_ID[id]).filter(Boolean), nx=nextSkills().slice(0,6);
+const howShort=(s,L)=>s.combo?`Combine ${recipeText(s)}`:L<=9&&s.blv<=4?`Buy from ${BOOK_SHOP[s.s]} in Fort Joy`:`Buy from a ${SCHOOLS[s.s].n} trader`;
+function renderMySkills(card){ const mem=state.skills.map(id=>SKILL_BY_ID[id]).filter(Boolean), all=nextSkills(), nx=all.slice(0,6);
   $("mySkills").innerHTML=(mem.length?`<h3 class="h3">Memorised</h3><div class="skills">${mem.map(card).join("")}</div>`:`<p class="note">No skills yet. Open All skills to add some.</p>`)+
-    (nx.length?`<h3 class="h3">Get next</h3><ul class="nextl">${nx.map(([L,s])=>`<li><span class="nlv">${L===state.level?"Now":`Level ${L}`}</span>${icon(s.s,s.t,s.sp>0,36,s.n,s.icon)}<div><b data-tip="skill:${s.id}" tabindex="0">${esc(s.n)}</b>${s.combo?craftBtn(s):`<small>Buy the book${L<=9&&s.blv<=4?` from ${BOOK_SHOP[s.s]} in Fort Joy`:` from a ${SCHOOLS[s.s].n} trader`}</small>`}</div></li>`).join("")}</ul>`:""); }
+    (nx.length?`<h3 class="h3">Get next</h3><ul class="nextl">${nx.map(([L,s])=>`<li><span class="nlv">${L===state.level?"Now":`Level ${L}`}</span>${icon(s.s,s.t,s.sp>0,36,s.n,s.icon)}<div><b data-tip="skill:${s.id}" tabindex="0">${esc(s.n)}</b><button type="button" class="craftlink" data-craft="${s.id}">${howShort(s,L)}</button></div></li>`).join("")}</ul>${all.length>nx.length?`<button type="button" class="btn" data-craft="${nx[0][1].id}">See all the books up to level ${LEVELS}</button>`:""}`:""); }
+// every skill of the build from level 1 to 22, plus anything else memorised: [level, skill]
+function buildBooks(){ const A=state.archetype&&ARCH_BY_ID[state.archetype], m=new Map(); if(A) guideData(A).rows.forEach(r=>r.learn.forEach(id=>{ if(!m.has(id)) m.set(id,r.L); }));
+  state.skills.forEach(id=>{ if(SKILL_BY_ID[id]&&!m.has(id)) m.set(id,0); }); return [...m].map(([id,L])=>[L,SKILL_BY_ID[id]]).sort((x,y)=>x[0]-y[0]); }
 // ---- crafting bench: pick two books, see what you get
 const BENCH_E=["pyro","hydro","aero","geo"], BENCH_O=["necro","war","scound","hunt","poly","summon"];
 const benchGet=(e,o,src)=>SKILLS.find(s=>s.combo&&s.reqs[0][0]===e&&s.reqs[1][0]===o&&!!s.sp===src);
 const schoolTile=k=>`<svg class="stile" viewBox="0 0 24 24" aria-hidden="true" style="--sc:${SCHOOLS[k].c}"><path d="${SCHOOLS[k].g}"${k==="hunt"?' stroke="#fff" stroke-width="2"':""}/></svg>`;
-function benchShow(id){ const s=SKILL_BY_ID[id]; ui.bE=s.reqs[0][0]; ui.bO=s.reqs[1][0]; ui.bPick=id; }
+function benchShow(id){ const s=SKILL_BY_ID[id]; ui.bPick=id; if(s.combo){ ui.bE=s.reqs[0][0]; ui.bO=s.reqs[1][0]; } }
+// all the ways to get one skill's book
+function bookCard(s,L){ const bb=blankBook(s), have=state.skills.includes(s.id), miss=s.reqs.filter(([k,l])=>lv(k)<l).map(([k,l])=>`${SCHOOLS[k].n} ${l}`), ways=[];
+  if(s.combo) ways.push(`<li><b>Combine two books</b><span class="eq"><span>${schoolTile(s.reqs[0][0])}Any ${SCHOOLS[s.reqs[0][0]].n} book</span><i>+</i><span>${schoolTile(s.reqs[1][0])}Any ${SCHOOLS[s.reqs[1][0]].n} book</span></span>${s.sp?`<small>At least one must be a Source book. ${s.reqs.map(([k])=>`${SCHOOLS[k].n}: ${sourceBooks(k).map(b=>`${esc(b.n)} (level ${b.blv})`).join(", ")}`).join(". ")}.</small>`:`<small>Neither can be a Source book.${state.level<=9?` In Fort Joy, ${BOOK_SHOP[s.reqs[0][0]]} sells ${SCHOOLS[s.reqs[0][0]].n} and ${BOOK_SHOP[s.reqs[1][0]]} sells ${SCHOOLS[s.reqs[1][0]].n}.</small>`:"</small>"}`}</li>`);
+  else ways.push(`<li><b>Buy the book</b><small>${SCHOOLS[s.s].n} traders stock it from level ${s.blv}.${s.blv<=4&&state.level<=9?` In Fort Joy, that's ${BOOK_SHOP[s.s]}.`:""}</small></li>`);
+  if(bb) ways.push(`<li><b>${s.combo?"Or use a scroll":"Or craft it"}</b><span class="eq"><span>${schoolTile(bb.k)}${bb.n}</span><i>+</i><span>${esc(s.n)} scroll</span></span></li>`);
+  else if(!s.combo) ways.push(`<li><small>This book can't be crafted.</small></li>`);
+  return `<article class="bres bcard" id="bookCard"><div class="bres-h">${icon(s.s,s.t,s.sp>0,48,s.n,s.icon)}<div><h3>${esc(s.n)}</h3><small>${L?`Your build takes it at level ${L}. `:""}${s.ap} AP${s.sp?`, ${s.sp} Source`:""}</small></div></div><p>${esc(s.d)}</p><ul class="ways">${ways.join("")}</ul>
+    <p class="${have||!miss.length?"good":"warn"}">${have?"Memorised":miss.length?`To use it, get ${miss.join(" and ")}`:"You can use this now"}</p></article>`; }
 function renderBench(){
-  const A=state.archetype&&ARCH_BY_ID[state.archetype], mine=SKILLS.filter(s=>s.combo&&(state.skills.includes(s.id)||(A&&A.k.includes(s.id)))).sort((x,y)=>(x.sp>0)-(y.sp>0));
-  if(!ui.bE){ if(mine[0]) benchShow(mine[0].id); else { ui.bE="pyro"; ui.bO="necro"; } }
+  const A=state.archetype&&ARCH_BY_ID[state.archetype], list=buildBooks();
+  if(!ui.bPick||!SKILL_BY_ID[ui.bPick]){ const f=nextSkills()[0]; const id=f?f[1].id:list[0]?.[1].id; if(id) ui.bPick=id; }
+  if(!ui.bE){ const s=SKILL_BY_ID[ui.bPick], c=s&&s.combo?s:list.map(x=>x[1]).find(x=>x.combo); ui.bE=c?c.reqs[0][0]:"pyro"; ui.bO=c?c.reqs[1][0]:"necro"; }
   const pick=(side,k,on)=>`<button type="button" class="bk" data-bench="${side}:${k}" aria-pressed="${on}">${schoolTile(k)}<span>${SCHOOLS[k].n}</span></button>`;
   const out=(s,how)=>{ const miss=s.reqs.filter(([k,l])=>lv(k)<l).map(([k,l])=>`${SCHOOLS[k].n} ${l}`), have=state.skills.includes(s.id);
-    return `<article class="bres${ui.bPick===s.id?" on":""}"><p class="how">${how}</p><div class="bres-h">${icon(s.s,s.t,s.sp>0,48,s.n,s.icon)}<div><h3>${esc(s.n)}</h3><small>${s.ap} AP${s.sp?`, ${s.sp} Source`:""}</small></div></div><p>${esc(s.d)}</p>
+    return `<article class="bres"><p class="how">${how}</p><div class="bres-h">${icon(s.s,s.t,s.sp>0,48,s.n,s.icon)}<div><h3>${esc(s.n)}</h3><small>${s.ap} AP${s.sp?`, ${s.sp} Source`:""}</small></div></div><p>${esc(s.d)}</p>
       ${s.sp?`<details class="srcb"><summary>Which books are Source books?</summary>${s.reqs.map(([k])=>`<p><b>${SCHOOLS[k].n}</b> ${sourceBooks(k).map(b=>`${esc(b.n)} (level ${b.blv})`).join(", ")}</p>`).join("")}</details>`:""}
       <p class="bst_ ${have||!miss.length?"good":"warn"}">${have?"In My skills":miss.length?`To use it, get ${miss.join(" and ")}`:"You can use this now"}</p></article>`; };
   const n=benchGet(ui.bE,ui.bO,false), sr=benchGet(ui.bE,ui.bO,true);
-  $("bench").innerHTML=`<h2 class="bh">Craft a skill book</h2><p class="note" style="margin:0 0 14px">Combine two skill books to make a new one. Any book from the school works, so use cheap ones. Both get used up.</p>
-    ${mine.length?`<div class="fgroup"><span>In your build</span><div class="chips">${mine.map(s=>`<button type="button" class="chip" data-craft="${s.id}" aria-pressed="${ui.bPick?ui.bPick===s.id:s.reqs[0][0]===ui.bE&&s.reqs[1][0]===ui.bO}">${esc(s.n)}</button>`).join("")}</div></div>`:""}
+  const cur=SKILL_BY_ID[ui.bPick], curL=(list.find(x=>x[1]===cur)||[0])[0], got=list.filter(x=>state.skills.includes(x[1].id)).length;
+  $("bench").innerHTML=(list.length?`<h2 class="bh">${A?`Every book for ${esc(A.n)}`:"Your skill books"}</h2><p class="note" style="margin:0 0 12px">Pick a skill to see how to get its book. ${got} of ${list.length} memorised.</p>
+    <div class="blist">${list.map(([L,s])=>{ const h=state.skills.includes(s.id); return `<button type="button" class="bsk${h?" have":""}" data-craft="${s.id}" aria-pressed="${cur===s}">${icon(s.s,s.t,s.sp>0,36,s.n,s.icon)}<span><b>${esc(s.n)}</b><small>${h?"Memorised":`Level ${L}`}${s.combo?", crafted":""}</small></span></button>`; }).join("")}</div>`:`<h2 class="bh">Skill books</h2>`)+
+    `<label class="field bfind">Look up any other skill<select id="benchFind"><option value="">Choose a skill</option>${[...SKILLS].sort((x,y)=>x.n.localeCompare(y.n)).map(s=>`<option value="${s.id}"${cur===s?" selected":""}>${esc(s.n)}</option>`).join("")}</select></label>
+    ${cur?bookCard(cur,curL):""}
+    <h2 class="bh" style="margin-top:28px">Combine any two books</h2><p class="note" style="margin:0 0 14px">Any book from the school works, so use cheap ones. Both get used up.</p>
     <div class="bench"><div class="bside" role="group" aria-label="First book"><h3>First book</h3><div class="bks">${BENCH_E.map(k=>pick("e",k,ui.bE===k)).join("")}</div></div><div class="bplus" aria-hidden="true">+</div>
     <div class="bside" role="group" aria-label="Second book"><h3>Second book</h3><div class="bks">${BENCH_O.map(k=>pick("o",k,ui.bO===k)).join("")}</div></div></div>
-    <div class="bouts" aria-live="polite">${out(n,"With two ordinary books")}${out(sr,"If at least one is a Source book")}</div>
-    ${state.level<=9?`<p class="note">In Fort Joy, ${BOOK_SHOP[ui.bE]} sells ${SCHOOLS[ui.bE].n} books and ${BOOK_SHOP[ui.bO]} sells ${SCHOOLS[ui.bO].n} books.</p>`:""}
-    <label class="field bfind">Looking for a certain skill?<select id="benchFind"><option value="">Choose a crafted skill</option>${SKILLS.filter(s=>s.combo).sort((x,y)=>x.n.localeCompare(y.n)).map(s=>`<option value="${s.id}"${ui.bPick===s.id?" selected":""}>${esc(s.n)}</option>`).join("")}</select></label>`; }
+    <div class="bouts" aria-live="polite">${out(n,"With two ordinary books")}${out(sr,"If at least one is a Source book")}</div>`; }
 const fcount=(id,n)=>{ const el=$(id); el.hidden=!n; el.textContent=n||""; };
 function gearSheet(){
   const {tot,grants}=gearBonuses(state);
@@ -2294,7 +2323,7 @@ function fillMemory(){
   const order=a?a.plan.map(([k])=>k):Object.entries(state.combat).sort((x,y)=>y[1]-x[1]).map(([k])=>k);
   const undead=/undead/.test(state.race||""), caster=a?a.range==="caster":(state.attrs.int||0)>=(state.attrs.str||0)+(state.attrs.fin||0);
   const rank=s=>{ const i=order.indexOf(s.reqs[0][0]); return (i<0?99:i)+(caster&&s.wreq==="MeleeWeapon"?50:0); };
-  const cand=SKILLS.filter(s=>skillReady(s,state.level)&&!state.skills.includes(s.id)&&!s.sp&&s.t!=="aoe"&&!(caster&&s.id==="provoke")&&order.includes(s.reqs[0][0])&&reqMet(s,lv)&&weaponAllows(s)&&!(undead&&SKILL_NOTES[s.id]?.u))
+  const cand=SKILLS.filter(s=>skillReady(s,state.level)&&s.id!=="last-rites"&&!state.skills.includes(s.id)&&!s.sp&&s.t!=="aoe"&&!(caster&&s.id==="provoke")&&order.includes(s.reqs[0][0])&&reqMet(s,lv)&&weaponAllows(s)&&!(undead&&SKILL_NOTES[s.id]?.u))
     .sort((x,y)=>rank(x)-rank(y)||(!!SKILL_DMG[y.id])-(!!SKILL_DMG[x.id])||(y.ap>0)-(x.ap>0));
   let n=0; for(const s of cand){ if(s.mem>free) continue; state.skills.push(s.id); free-=s.mem; n++; if(free<=0) break; }
   return n; }
@@ -2547,7 +2576,7 @@ const MGROUP={stepArch:"builds",stepChar:"char",stepPreset:"char",stepAttr:"char
 Object.entries(MGROUP).forEach(([id,g])=>{ const el=$(id); if(el) el.dataset.mg=g; });
 
 // Views inside a tab. Every tab uses the same control, and the last view is remembered.
-const SUBS={char:[["basics","Race and class"],["points","Points"],["talents","Talents"]],skills:[["mine","My skills"],["all","All skills"],["craft","Craft books"]],guide:[["levels","Level by level"],["gear","Gear to find"],["sum","Overview"]]};
+const SUBS={char:[["basics","Race and class"],["points","Points"],["talents","Talents"]],skills:[["mine","My skills"],["all","All skills"],["craft","Skill books"]],guide:[["levels","Level by level"],["gear","Gear to find"],["sum","Overview"]]};
 let SUB={char:"points",skills:"mine",guide:"levels"}; try{ const o=JSON.parse(localStorage.getItem(STORE_KEY+"-sub"))||{}; for(const k in SUBS) if(SUBS[k].some(x=>x[0]===o[k])) SUB[k]=o[k]; }catch(e){}
 function applySubs(){ const tab=document.body.dataset.mtab, list=SUBS[tab], nav=$("subnav"); nav.hidden=!list;
   let left={}; if(state&&tab==="char"){ const D=derive(); left={points:Math.max(0,D.attrBudget-D.attrUsed)+Math.max(0,D.combatBudget-D.combatUsed)+Math.max(0,D.civilBudget-D.civilUsed),talents:Math.max(0,D.talentSlots-state.talents.length)}; }
@@ -2576,8 +2605,8 @@ document.addEventListener("click",e=>{
   const ds=b.dataset;
   document.querySelector(".menu").open=false;
   if(ds.subtab){ setSub(document.body.dataset.mtab,ds.subtab); return; }
-  if(ds.craft){ benchShow(ds.craft); renderBench(); if(document.body.dataset.mtab!=="skills"||SUB.skills!=="craft"){ SUB.skills="craft"; setMTab("skills",true); } document.querySelector(`#bench [data-craft="${ds.craft}"]`)?.focus({preventScroll:true}); return; }
-  if(ds.bench){ const [side,k]=ds.bench.split(":"); ui[side==="e"?"bE":"bO"]=k; ui.bPick=null; renderBench(); document.querySelector(`[data-bench="${ds.bench}"]`).focus({preventScroll:true}); if(PHONE.matches&&side==="o") document.querySelector("#bench .bres").scrollIntoView({block:"nearest"}); return; }
+  if(ds.craft){ benchShow(ds.craft); renderBench(); if(document.body.dataset.mtab!=="skills"||SUB.skills!=="craft"){ SUB.skills="craft"; setMTab("skills",true); } document.querySelector(`#bench [data-craft="${ds.craft}"]`)?.focus({preventScroll:true}); $("bookCard").scrollIntoView({block:"nearest"}); return; }
+  if(ds.bench){ const [side,k]=ds.bench.split(":"); ui[side==="e"?"bE":"bO"]=k; renderBench(); document.querySelector(`[data-bench="${ds.bench}"]`).focus({preventScroll:true}); if(PHONE.matches&&side==="o") document.querySelector("#bench .bouts .bres").scrollIntoView({block:"nearest"}); return; }
   if(ds.origin){ const o=ORIGINS.find(x=>x.id===ds.origin), A0=state.archetype&&ARCH_BY_ID[state.archetype];
     // a loaded build the new origin can play is rebuilt for that origin instead of being reset to the origin's preset
     if(o.race&&A0&&originCanPlay(o.id,A0)){ state=buildArchetype(A0,state.archLevel||state.level,{origin:o.id,race:o.race,party:state.party,gear:state.gear}); state.name=o.n; state.example=true; toast(`${A0.n} kept, now as ${o.n}`); }
@@ -2620,7 +2649,7 @@ document.addEventListener("click",e=>{
     else if(!reqMet(s,lv)){ toast(`Needs ${reqText(s)}`); return; }
     else if(!weaponAllows(s)){ toast(`${s.n} needs a ${WREQ[s.wreq].toLowerCase()}, and this build doesn't use one`); return; }
     else { state.skills.push(ds.skill); toast(`${s.n} added to My skills`); } }
-  else if(ds.load!==undefined){ state=clean(JSON.parse(JSON.stringify(loadSaves()[+ds.load]))); if(state.archetype) fillMemory(); ui.guideAct=null; ui.bE=null; ui.archLevel=state.level; toast("Build loaded"); }
+  else if(ds.load!==undefined){ state=clean(JSON.parse(JSON.stringify(loadSaves()[+ds.load]))); if(state.archetype) fillMemory(); ui.guideAct=null; ui.bE=null; ui.bPick=null; ui.archLevel=state.level; toast("Build loaded"); }
   else if(ds.del!==undefined){ const a=loadSaves(); a.splice(+ds.del,1); writeSaves(a); toast("Build deleted"); }
   else if(b.id==="btnFillMem"){ const n=fillMemory(); toast(n?`Added ${n} skill${n>1?"s":""} to fill your memory`:"No free memory, or no other skill this build can use"); }
   else if(b.id==="btnFresh"){ state=blankBuild(); applyPreset(state,"battlemage"); }
@@ -2648,7 +2677,7 @@ $("charLevel").addEventListener("change",e=>{state.level=+e.target.value; if(sta
 $("partySize").addEventListener("change",e=>{state.party=+e.target.value; render();});
 $("skillSearch").addEventListener("input",e=>{ui.q=e.target.value; render();});
 $("skillSchool").addEventListener("change",e=>{ui.school=e.target.value; render();});
-$("bench").addEventListener("change",e=>{ if(e.target.id==="benchFind"&&e.target.value){ benchShow(e.target.value); renderBench(); $("benchFind").focus({preventScroll:true}); } });
+$("bench").addEventListener("change",e=>{ if(e.target.id==="benchFind"&&e.target.value){ benchShow(e.target.value); renderBench(); $("benchFind").focus({preventScroll:true}); $("bookCard").scrollIntoView({block:"nearest"}); } });
 $("skillSort").addEventListener("change",e=>{ui.ssort=e.target.value; render();});
 $("gearSearch").addEventListener("input",e=>{ui.gq=e.target.value; renderGear(); refreshTipAfterRender();});
 $("gearSort").addEventListener("change",e=>{ui.gsort=e.target.value; renderGear();});
