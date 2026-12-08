@@ -283,18 +283,9 @@ a{color:var(--accent)}
 .glv-b div{font-size:14px;margin:2px 0;line-height:1.4}
 .gk{display:inline-block;min-width:92px;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 .gnote{color:var(--muted);font-size:13px}
-.rcp{font-size:12.5px;color:var(--muted);margin-top:4px}
-.recipes{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:12px 0;background:var(--panel-2)}
-.recipes summary{cursor:pointer;font-weight:600;min-height:28px}
-.recipes .field{margin:10px 0}
-.rr{display:grid;grid-template-columns:minmax(120px,1fr) 2fr;gap:2px 12px;padding:8px 4px;border-top:1px solid var(--line);font-size:14px}
-.rr b{cursor:help}.rr small{grid-column:2;color:var(--muted);font-size:12.5px}.rr em{color:var(--muted);font-style:normal}
-.rr.mine b{color:var(--good)}
-.rh{font-weight:600;margin:14px 4px 6px}
-@media (max-width:760px){ .rr{grid-template-columns:1fr} .rr small{grid-column:1} }
 .gsrc{font-style:normal;font-size:11px;color:var(--src);border:1px solid currentColor;border-radius:4px;padding:0 4px}
 @media (max-width:760px){ .gk{display:block;min-width:0;margin-top:4px} }
-.mtabs,.msub{display:none}
+.mtabs{display:none}
 /* desktop: one section at a time, character sheet always beside it */
 @media (min-width:761px){
   .dtabs{position:sticky;top:0;z-index:40;display:flex;gap:6px;padding:10px 0;margin:0 0 12px;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -302,8 +293,6 @@ a{color:var(--accent)}
   .dtabs button[aria-current="page"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
   body[data-mtab] main [data-mg]{display:none}
   body[data-mtab="builds"] main [data-mg="builds"],body[data-mtab="sheet"] main [data-mg="builds"],body[data-mtab="char"] main [data-mg="char"],body[data-mtab="skills"] main [data-mg="skills"],body[data-mtab="gear"] main [data-mg="gear"],body[data-mtab="guide"] main [data-mg="guide"]{display:block}
-  body[data-mtab="char"] main .msub{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
-  body[data-mtab="char"] main .msub a{padding:6px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--panel-2)}
   main>footer{display:block!important}
 }
 @media (max-width:760px){ .dtabs{display:none} }
@@ -311,10 +300,6 @@ a{color:var(--accent)}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .wrap{padding-inline:0}
   header.top{margin-bottom:10px;align-items:center}
-  header.top h1{font-size:26px}
-  header.top p{display:none}
-  header.top .toolbar{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  header.top .toolbar .btn{padding:8px 6px;font-size:14px}
   section.step{padding:14px 12px;border-radius:8px;margin-bottom:12px;scroll-margin-top:56px}
   .step-head h2{font-size:20px}
   .btn,.chip,select,input[type=search],input[type=text]{min-height:40px}
@@ -329,10 +314,6 @@ a{color:var(--accent)}
   .mtabs button svg{width:22px;height:22px;fill:currentColor}
   .mtabs button[aria-current="page"]{color:var(--accent);background:var(--panel-2)}
   .mtabs .dot{position:absolute;top:5px;left:calc(50% + 8px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:10px;font-family:var(--mono);line-height:16px}
-  .msub{position:sticky;top:0;z-index:40;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 0 8px;background:var(--bg);scrollbar-width:none}
-  .msub::-webkit-scrollbar{display:none}
-  body:not([data-mtab="char"]) .msub{display:none}
-  .msub a{flex-shrink:0;padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:var(--panel-2)}
   .skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .sk{gap:8px;padding:7px}
   .sk .t>span{display:none}
@@ -348,64 +329,131 @@ a{color:var(--accent)}
   .tip::after{content:"Tap the item again to choose it. Tap anywhere else to close.";display:block;margin-top:8px;font-size:12px;color:var(--muted);text-align:center}
   .toast{bottom:calc(80px + env(safe-area-inset-bottom))!important}
 }
+/* ---------- simplified layout ---------- */
+.suboff{display:none!important}
+header.top{align-items:center;gap:10px 18px;margin-bottom:12px}
+header.top h1{font-size:26px;line-height:1.1}
+.hb{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
+.hb>span{font-weight:700}.hb label{color:var(--muted);white-space:nowrap}
+.hb select{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--ink);margin-left:4px}
+.menu{position:relative}.menu summary{list-style:none}.menu summary::-webkit-details-marker{display:none}
+.menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:grid;min-width:170px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:4px;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.menu>div button{border:0;background:none;text-align:left;padding:10px 12px;border-radius:6px;cursor:pointer}.menu>div button:hover{background:var(--bg)}
+.banner[hidden]{display:none}
+.banner{border-style:solid;padding:8px 14px;margin-bottom:10px}
+.subnav{display:flex;gap:4px;margin:0 0 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.subnav[hidden]{display:none}
+.subnav button{flex-shrink:0;border:0;background:none;padding:10px 14px;min-height:44px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent}
+.subnav button:hover{color:var(--ink)}
+.subnav button[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom-color:var(--accent)}
+.subnav b{margin-left:6px;padding:0 7px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:12px}
+.filters>.field,.fmore>.field{flex:none}
+.scrollx{margin:10px 0}
+.fmore{margin:10px 0}
+.fmore>summary{cursor:pointer;color:var(--accent);font-weight:500;padding:8px 0;min-height:40px;width:fit-content}
+.fmore>summary b{margin-left:8px;padding:0 7px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:12px}
+.fgroup{margin:0 0 12px}.fgroup>span{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.memrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+.h3{font-size:19px;margin:18px 0 8px}.memrow + div .h3:first-child{margin-top:0}
+.nextl{list-style:none;margin:0;padding:0}
+.nextl li{display:grid;grid-template-columns:68px 36px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.nextl li:first-child{border-top:0}
+.nlv{color:var(--accent);font-weight:700;font-size:14px}
+.nextl b{display:block}.nextl small{color:var(--muted);font-size:13px}.nextl svg,.nextl img{width:36px;height:36px;border-radius:7px}
+.craftlink{border:0;background:none;padding:4px 0;min-height:28px;color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left;font-size:14px}
+.bh{font-size:22px;margin-bottom:4px}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:start;margin:4px 0 16px}
+.bside h3{font-size:17px;margin-bottom:8px}
+.bks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.bk{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 10px 6px 6px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);cursor:pointer;text-align:left;min-width:0}
+.bk:hover{border-color:var(--accent)}
+.bk[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent);font-weight:700}
+.stile{width:34px;height:34px;padding:6px;border-radius:6px;background:var(--sc);fill:#fff;flex-shrink:0}
+.bplus{font-family:var(--display);font-size:34px;line-height:1;color:var(--accent);padding-top:44px}
+.bouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bres{border:1px solid var(--line);border-radius:10px;background:var(--panel-2);padding:14px}
+.bres.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.bres p{margin:10px 0 0;font-size:14px}.bres .how{margin:0 0 10px;color:var(--muted)}
+.bres-h{display:flex;gap:12px;align-items:center}.bres-h h3{font-size:20px;line-height:1.15}.bres-h small{color:var(--muted);font-size:13px}.bres-h svg,.bres-h img{flex-shrink:0;border-radius:8px}
+.bres .good{color:var(--good);font-weight:700}.bres .warn{color:var(--warn);font-weight:700}
+.srcb{margin-top:10px;font-size:14px}.srcb summary{cursor:pointer;color:var(--accent);padding:4px 0}.srcb p{margin:4px 0 0;font-size:13px}
+.bfind{margin-top:16px;max-width:360px}
+.glv{grid-template-columns:72px minmax(0,1fr)}
+.glv-n b{display:block}
+.glv.next{border:1px solid var(--accent);border-radius:10px;padding:12px;background:var(--panel-2);margin-bottom:8px}
+.glv.next + .glv{border-top:0}
+/* labels in plain sentence case */
+.group-title,.bgrp,.gh,.skhead,.gk,.acard .meta,.tip .tsec,.gsum .tsec,.lo-sub,.lo-group h4,.lo-txt small,.archs .role,.glv-n,.gsum-h span{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:13px}
+.lo-txt small{font-size:12px}
+footer .fmore{font-size:13px}
+@media (max-width:760px){
+  header.top{gap:6px 12px}header.top h1{font-size:21px;flex:1 1 0;white-space:nowrap}
+  header.top .toolbar{gap:6px;flex-wrap:nowrap}header.top .btn{padding:7px 10px;display:flex;align-items:center}
+  .hb{order:3;flex:1 1 100%;justify-content:space-between}.hb>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+  .subnav{position:sticky;top:0;z-index:40;background:var(--bg)}
+  .subnav button{flex:1 0 auto;padding-inline:8px}
+  .scrollx{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-12px;padding-inline:12px}.scrollx .chip{flex-shrink:0}
+  .bench{grid-template-columns:minmax(0,1fr);gap:8px}.bplus{padding:0;text-align:center}
+  .bks{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bk{flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;font-size:12px;text-align:center}.bk span{max-width:100%;overflow-wrap:anywhere;line-height:1.2}
+  .bside:first-child .bks{grid-template-columns:repeat(2,minmax(0,1fr))}.bside:first-child .bk{flex-direction:row;justify-content:flex-start;gap:8px;padding:5px 8px;font-size:14px;text-align:left}
+  .bres{scroll-margin-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .bside h3{margin-bottom:4px;font-size:16px}.bplus{font-size:24px}
+  #bench .fgroup .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#bench .fgroup .chip{flex-shrink:0}
+  .memrow{flex-wrap:nowrap}.memrow .membar{flex:1 1 40px}.memrow>*{white-space:nowrap}
+  .bouts{grid-template-columns:minmax(0,1fr)}
+  .glv{grid-template-columns:58px minmax(0,1fr)}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <div class="wrap">
   <header class="top">
-    <div>
-      <h1>Rivellon Build Planner</h1>
-      <p>Plan a Divinity: Original Sin 2 character from creation to level 22: race, preset, attributes, abilities, talents and skills, with live point budgets and a memory counter.</p>
-    </div>
+    <h1>Rivellon Planner</h1>
+    <div class="hb"><span id="hBuild"></span><label>Level <select id="charLevel" aria-label="Character level"></select></label></div>
     <div class="toolbar">
-      <button class="btn" id="btnFresh" type="button">Start fresh</button>
-      <button class="btn" id="btnExample" type="button">Load example</button>
       <button class="btn primary" id="btnSave" type="button">Save build</button>
+      <details class="menu"><summary class="btn">More</summary><div><button id="btnFresh" type="button">Start fresh</button><button id="btnExample" type="button">Load example</button></div></details>
     </div>
   </header>
 
   <div class="banner" id="exampleBanner">
     <div id="bannerText"></div>
-    <div class="toolbar"><button class="btn primary" type="button" id="btnRespread" hidden></button><button class="btn" type="button" id="hideBanner">Dismiss</button></div>
+    <div class="toolbar"><button class="btn primary" type="button" id="btnRespread" hidden></button><button class="btn" type="button" id="hideBanner">Keep my points</button></div>
   </div>
 
   <nav class="dtabs" id="dtabs" aria-label="Sections"><button type="button" data-mtab="builds">Builds</button><button type="button" data-mtab="char">Character</button><button type="button" data-mtab="skills">Skills</button><button type="button" data-mtab="gear">Gear</button><button type="button" data-mtab="guide">Guide</button></nav>
   <div class="grid">
     <main>
+      <nav class="subnav" id="subnav" aria-label="Views" hidden></nav>
       <section class="step" id="stepArch">
-        <div class="step-head"><div><div class="kicker">Start here</div><h2>Archetypes</h2></div>
-          <label class="field" style="flex:0 0 140px">Load at level<select id="archLevel"></select></label></div>
-        <p class="note" style="margin:0 0 10px">Click an archetype to fill every step below for that level. Your race, origin, party size and gear stay as they are (Lone Wolf builds set the party to 2). Change anything afterwards.</p>
-        <div class="afilters">
-          <div class="row">
-            <label class="field" style="flex:2 1 200px">Search<input id="archSearch" type="search" placeholder="Name, skill or idea"></label>
-            <label class="field" style="flex:1 1 150px">Sort by<select id="archSort"><option value="tier">Tier, best first</option><option value="one">Single-target damage</option><option value="area">Area damage</option><option value="name">Name</option></select></label>
-          </div>
-          <div class="chips" id="tierChips"></div>
-          <div class="chips" id="roleChips"></div>
+        <div class="step-head"><div><h2>Builds</h2></div></div>
+        <p class="note" style="margin:0 0 10px">Pick a build to fill in your points, talents and skills. You can change anything afterwards.</p>
+        <label class="field">Search builds<input id="archSearch" type="search" placeholder="Name, skill or idea"></label>
+        <div class="chips scrollx" id="roleChips"></div>
+        <details class="fmore"><summary>Filters and sorting<b id="archFc" hidden></b></summary>
+          <div class="fgroup"><span>Tier</span><div class="chips" id="tierChips"></div></div>
+          <div class="fgroup"><span>Playing as</span><div class="chips" id="originQuick"></div></div>
           <div class="afgrid">
+            <label class="field">Load at level<select id="archLevel"></select></label>
+            <label class="field">Sort by<select id="archSort"><option value="tier">Tier, best first</option><option value="one">Single-target damage</option><option value="area">Area damage</option><option value="name">Name</option></select></label>
             <label class="field">Class<select id="archFam"></select></label>
             <label class="field">Damage type<select id="archDmg"></select></label>
             <label class="field">Main stat<select id="archStat"></select></label>
             <label class="field">Range<select id="archRange"></select></label>
             <label class="field">School<select id="archSchool"></select></label>
             <label class="field">Suits race<select id="archRace"></select></label>
-            
             <label class="field">Party<select id="archParty"><option value="all">Any party size</option><option value="lw">Lone Wolf (1-2)</option><option value="party">Full party (3-4)</option></select></label>
-          </div>
-        </div>
+          </div></details>
         <div class="arch-bar"><p class="note" id="archCount" style="margin:0"></p><button class="btn" type="button" id="archClear">Clear filters</button></div>
-        <div class="chips" id="originQuick" style="margin:0 0 10px" aria-label="Origin characters"></div>
         <div class="cards archs" id="archCards"></div>
         <nav class="pager" id="archPager" aria-label="Archetype pages"></nav>
       </section>
 
-      <nav class="msub" aria-label="Character steps"><a href="#stepChar">Race</a><a href="#stepPreset">Preset</a><a href="#stepAttr">Attributes</a><a href="#stepCombat">Abilities</a><a href="#stepCivil">Civil</a><a href="#stepTalents">Talents</a></nav>
-      <section class="step" id="stepChar">
-        <div class="step-head"><div><div class="kicker">Step 1</div><h2>Character</h2></div></div>
+      <section class="step" id="stepChar" data-sub="char:basics">
+        <div class="step-head"><div><h2>Character</h2></div></div>
         <div class="row">
           <label class="field">Name<input id="charName" type="text" maxlength="40"></label>
-          <label class="field">Level<select id="charLevel"></select></label>
           <label class="field">Party size<select id="partySize"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></label>
         </div>
         <div class="group-title">Origin</div>
@@ -415,72 +463,66 @@ a{color:var(--accent)}
         <div class="traits" id="raceTraits"></div>
       </section>
 
-      <section class="step" id="stepPreset">
-        <div class="step-head"><div><div class="kicker">Step 2</div><h2>Class preset</h2></div><span class="note" style="margin:0">Picking a preset resets points to its starting spread.</span></div>
+      <section class="step" id="stepPreset" data-sub="char:basics">
+        <div class="step-head"><div><h2>Class preset</h2></div><span class="note" style="margin:0">Picking a preset resets points to its starting spread.</span></div>
         <div class="cards" id="presetCards"></div>
       </section>
 
-      <section class="step" id="stepAttr">
-        <div class="step-head"><div><div class="kicker">Step 3</div><h2>Attributes</h2></div><span class="budget" id="attrBudget"></span></div>
+      <section class="step" id="stepAttr" data-sub="char:points">
+        <div class="step-head"><div><h2>Attributes</h2></div><span class="budget" id="attrBudget"></span></div>
         <div class="steppers" id="attrList"></div>
         <p class="note">Base 10 in each. 3 points at creation, 2 per level, cap 40. Each Polymorph point adds 1 more attribute point.</p>
       </section>
 
-      <section class="step" id="stepCombat">
-        <div class="step-head"><div><div class="kicker">Step 4</div><h2>Combat abilities</h2></div><span class="budget" id="combatBudget"></span></div>
+      <section class="step" id="stepCombat" data-sub="char:points">
+        <div class="step-head"><div><h2>Combat abilities</h2></div><span class="budget" id="combatBudget"></span></div>
         <div id="combatList"></div>
         <p class="note">2 points at creation, 1 per level, cap 10 per ability.</p>
       </section>
 
-      <section class="step" id="stepCivil">
-        <div class="step-head"><div><div class="kicker">Step 5</div><h2>Civil abilities</h2></div><span class="budget" id="civilBudget"></span></div>
+      <section class="step" id="stepCivil" data-sub="char:points">
+        <div class="step-head"><div><h2>Civil abilities</h2></div><span class="budget" id="civilBudget"></span></div>
         <div class="steppers" id="civilList"></div>
         <p class="note">1 point at creation, then one at levels 2, 6, 10, 14, 18 and 22. Cap 5. Green numbers are racial bonuses.</p>
       </section>
 
-      <section class="step" id="stepTalents">
-        <div class="step-head"><div><div class="kicker">Step 6</div><h2>Talents</h2></div><span class="budget" id="talentBudget"></span></div>
+      <section class="step" id="stepTalents" data-sub="char:talents">
+        <div class="step-head"><div><h2>Talents</h2></div><span class="budget" id="talentBudget"></span></div>
         <div class="tal" id="talentList"></div>
-        <p class="note">Talent points at levels 1, 3, 8, 13 and 18. Racial talents are free and shown in Step 1.</p>
+        <p class="note">Talent points at levels 1, 3, 8, 13 and 18. Racial talents are free and shown under Race and class.</p>
       </section>
 
       <section class="step" id="stepSkills">
-        <div class="step-head"><div><div class="kicker">Step 7</div><h2>Skills &amp; spells</h2></div><div class="toolbar" style="align-items:center"><button type="button" class="btn" id="btnFillMem">Fill free memory</button><span class="budget" id="memBudget"></span></div></div>
-        <div class="memory"><span>Memory</span><div class="membar" id="memBar"><div></div></div></div>
-        <div class="filters skfilters">
-          <div class="frow"><span class="flab">School</span><div class="chips" id="schoolChips"></div></div>
-          <div class="frow"><span class="flab">Type</span><div class="chips" id="typeChips"></div></div>
-          <div class="frow"><span class="flab">Tier</span><div class="chips" id="skTierChips"></div></div>
-          <div class="frow"><span class="flab">Show</span><div class="chips" id="showChips"></div></div>
-          <div class="row" style="align-items:flex-end">
-            <label class="field" style="flex:2 1 180px">Search<input id="skillSearch" type="search" placeholder="Name or description" aria-label="Search skills"></label>
-            <label class="field" style="flex:1 1 160px">Sort by<select id="skillSort"><option value="req">School points needed</option><option value="name">Name</option><option value="ap">AP cost</option><option value="mem">Memory</option><option value="sp">Source points</option><option value="school">School</option></select></label>
-          </div>
+        <div class="memrow" data-sub="skills:mine skills:all"><span id="memBudget" class="budget"></span><div class="membar" id="memBar"><div></div></div><button type="button" class="btn" id="btnFillMem">Fill free slots</button></div>
+        <div data-sub="skills:mine" id="mySkills"></div>
+        <div data-sub="skills:all">
+          <div class="row"><label class="field" style="flex:2 1 200px">Search every skill<input id="skillSearch" type="search" placeholder="Name or description"></label>
+            <label class="field" style="flex:1 1 150px">School<select id="skillSchool"></select></label></div>
+          <div class="chips" id="showChips" style="margin:10px 0"></div>
+          <details class="fmore"><summary>Filters and sorting<b id="skFc" hidden></b></summary>
+            <div class="fgroup"><span>Type</span><div class="chips" id="typeChips"></div></div>
+            <div class="fgroup"><span>Tier</span><div class="chips" id="skTierChips"></div></div>
+            <label class="field">Sort by<select id="skillSort"><option value="req">School points needed</option><option value="name">Name</option><option value="ap">AP cost</option><option value="mem">Memory</option><option value="sp">Source points</option><option value="school">School</option></select></label></details>
+          <div class="skills" id="skillList"></div>
         </div>
-        <details class="recipes" id="recipeBox"><summary>Skill book recipes: what to combine</summary>
-          <p class="note">Combine an elemental book with a non-elemental one in the crafting menu. Both books are used up, and any book of the right school works, so use the cheapest. If at least one is a Source skill's book, you get the Source version instead.</p>
-          <label class="field">Find a recipe<input id="recipeSearch" type="search" placeholder="Skill or school, such as Necromancer" aria-label="Find a recipe"></label>
-          <div class="rtable" id="recipeList"></div></details>
-        <div class="skills" id="skillList"></div>
-        <p class="note">Locked skills need more points in their school. Source skills cost Source Points and extra memory. Racial skills are free and always memorised.</p>
+        <div data-sub="skills:craft" id="bench"></div>
       </section>
 
       <section class="step" id="stepGear">
-        <div class="step-head"><div><div class="kicker">Step 8</div><h2>Equipment</h2></div><span class="budget" id="gearBudget"></span></div>
-        <div class="row" style="margin:0 0 10px;align-items:center"><button class="btn primary" type="button" id="btnAutoGear">Auto-pick best gear</button><span class="note" style="margin:0;flex:1 1 220px">Fills every slot for this build with the best items you could have found by your level, judged by your attributes and abilities. Base items carry no bonuses until you add the ones your copy rolled.</span></div>
+        <div class="step-head"><div><h2>Equipment</h2></div><span class="budget" id="gearBudget"></span></div>
+        <div class="row" style="margin:0 0 10px;align-items:center"><button class="btn primary" type="button" id="btnAutoGear">Auto-pick best gear</button><span class="note" style="margin:0;flex:1 1 220px">Fills every slot with the best items you could have by your level.</span></div>
         <div class="inv">
           <div class="doll" id="doll"></div>
           <div class="gpanel">
             <div class="ged" id="gearEditor"></div>
             <div class="filters" style="margin-top:12px">
+              <label class="field">Search items<input id="gearSearch" type="search" placeholder="Name, bonus or skill"></label>
               <div class="chips" id="gearSource"></div>
-              <div class="chips" id="gearCats"></div>
-              <div class="chips" id="gearAttrs"></div>
-              <div class="chips" id="gearActs"></div>
-              <div class="row">
-                <label class="field" style="flex:2 1 180px">Search<input id="gearSearch" type="search" placeholder="Name, bonus or skill"></label>
-                <label class="field" style="flex:1 1 140px">Sort by<select id="gearSort"><option value="lvl">Highest level</option><option value="act">Act, earliest first</option><option value="actdesc">Act, latest first</option><option value="lvlasc">Lowest level</option><option value="bonus">Most bonuses</option><option value="name">Name</option></select></label>
-              </div>
+              <details class="fmore"><summary>Filters and sorting<b id="gearFc" hidden></b></summary>
+                <div class="fgroup"><span>Item type</span><div class="chips" id="gearCats"></div></div>
+                <div class="fgroup"><span>Needs</span><div class="chips" id="gearAttrs"></div></div>
+                <div class="fgroup"><span>Found in</span><div class="chips" id="gearActs"></div></div>
+                <label class="field">Sort by<select id="gearSort"><option value="lvl">Highest level</option><option value="act">Act, earliest first</option><option value="actdesc">Act, latest first</option><option value="lvlasc">Lowest level</option><option value="bonus">Most bonuses</option><option value="name">Name</option></select></label></details>
             </div>
             <p class="note" id="gearCount" style="margin:8px 0 0"></p>
             <div class="glist" id="gearList"></div>
@@ -490,16 +532,14 @@ a{color:var(--accent)}
       </section>
 
       <section class="step" id="stepGuide">
-        <div class="step-head"><div><div class="kicker">Playthrough</div><h2>Act-by-act build guide</h2></div></div>
-        <p class="note" style="margin:0 0 10px">For the loaded build: your full character at the end of each act, what to pick at every level, and the best gear to hunt for in that act with where to find it. Tick items off as you get them.</p>
-        <div class="row" id="guideMates" style="margin:0 0 10px;gap:8px"></div>
-        <div class="chips" id="guideActs"></div>
+        <div class="chips scrollx" id="guideActs"></div>
+        <details class="fmore" data-sub="guide:gear"><summary>Share gear with teammates</summary><div class="row" id="guideMates"></div></details>
         <div id="guideBody" style="margin-top:12px"></div>
       </section>
 
       <footer>
-        Hover (or tap) anything for its full details. Skills and unique items are read from the stat files in your own DOS2 install: names, AP, Source cost, cooldown, memory, requirements, descriptions and item bonuses. Damage is shown as a percentage of base damage because the real number depends on level and gear. Item attribute bonuses are the base values; the game raises them a little with item level. Talents come from the wikis because they aren't in the stat files. Icons are original glyphs unless you import your own from the game files.
-        <div class="note" style="margin-top:8px">Version 2026-11-23d</div>
+        <details class="fmore"><summary>About the data</summary>Hover (or tap) anything for its full details. Skills and unique items are read from the stat files in your own DOS2 install: names, AP, Source cost, cooldown, memory, requirements, descriptions and item bonuses. Damage is shown as a percentage of base damage because the real number depends on level and gear. Item attribute bonuses are the base values; the game raises them a little with item level. Talents come from the wikis because they aren't in the stat files. Icons are original glyphs unless you import your own from the game files.
+        <div class="note" style="margin-top:8px">Version 2026-12-07</div></details>
       </footer>
     </main>
 
@@ -594,12 +634,10 @@ function reqMet(s,get){ return s.reqs.every(([k,l])=>get(k)>=l); }
 // ---- crafting skill books (ItemCombos.txt): an elemental book + a non-elemental book. Any book of the school works;
 // if at least one of the two is a Source skill's book, you get the Source version.
 const sourceBooks=k=>SKILLS.filter(s=>!s.combo&&s.s===k&&s.sp).sort((a,b)=>a.blv-b.blv||a.n.localeCompare(b.n));
-function recipeText(s){ if(!s.combo) return ""; const [x,y]=s.reqs.map(q=>SCHOOLS[q[0]].n);
-  return s.sp?`${x} book + ${y} book, at least one of them a Source book`:`Any ${x} book + any ${y} book (neither a Source book)`; }
-function recipeSource(s){ return s.combo&&s.sp?s.reqs.map(q=>`${SCHOOLS[q[0]].n}: ${sourceBooks(q[0]).map(b=>`${b.n} (Lv ${b.blv})`).join(", ")}`):[]; }
+function recipeText(s){ if(!s.combo) return ""; const [x,y]=s.reqs.map(q=>SCHOOLS[q[0]].n); return `${x} + ${y} book${s.sp?", at least one a Source book":""}`; }
+const craftBtn=s=>`<button type="button" class="craftlink" data-craft="${s.id}">Craft: ${recipeText(s)}</button>`;
 // Fort Joy skill book traders, by school
 const BOOK_SHOP={aero:"Gawin",geo:"Maol",hydro:"Rezik",pyro:"Stingtail",necro:"Mona",summon:"Nebora",poly:"Doctor Leste",hunt:"Butter",scound:"Hilde",war:"Kalias"};
-function bookText(s){ return s.combo?`Craft it${s.blv>1?`, from level ${s.blv}`:""}`:`Sold from level ${s.blv}`; }
 function reqText(s){ return s.reqs.map(([k,l])=>`${SCHOOLS[k].n} ${l}`).join(" + "); }
 const WREQ={DaggerWeapon:"Dagger",RangedWeapon:"Bow or crossbow",MeleeWeapon:"Melee weapon",ShieldWeapon:"Shield",StaffWeapon:"Staff"};
 
@@ -1753,7 +1791,7 @@ function guideActGear(A,act){ const D=guideData(A);
 
 // ---------- state ----------
 const STORE_KEY="rivellon-planner-v1";
-let state, ui={gact:"all",school:"all",type:"all",q:"",role:"all",astat:"all",arange:"all",aschool:"all",atier:"all",afam:"all",admg:"all",arace:"all",aorigin:"all",aparty:"all",asort:"tier",aq:"",apage:1,archLevel:16,gslot:"main",gcat:"all",gattr:"all",gsrc:"all",gsort:"lvl",gq:""};
+let state, ui={sshow:"avail",gact:"all",school:"all",type:"all",q:"",role:"all",astat:"all",arange:"all",aschool:"all",atier:"all",afam:"all",admg:"all",arace:"all",aorigin:"all",aparty:"all",asort:"tier",aq:"",apage:1,archLevel:16,gslot:"main",gcat:"all",gattr:"all",gsrc:"all",gsort:"lvl",gq:""};
 
 function blankBuild(){
   return {name:"Custom hero",origin:"custom",race:"undead-human",preset:"battlemage",level:1,party:4,attrs:{},combat:{},civil:{},talents:[],skills:[],example:false,archetype:null,archLevel:1,gear:{}};
@@ -1827,9 +1865,11 @@ function stepper(key,label,sub,val,bonus,canInc,canDec,kind){
 function render(){
   const D=derive(); queueMicrotask(()=>{ try{updateMTabDots()}catch(e){} });
   const A=state.archetype&&ARCH_BY_ID[state.archetype];
-  $("exampleBanner").hidden=!(A&&state.example);
-  if(A){ $("bannerText").innerHTML=`<strong>${A.n}</strong> <span>loaded for level ${state.archLevel}. Every step below is filled in and editable.</span>`;
-    const rb=$("btnRespread"); rb.hidden=state.level===state.archLevel; rb.textContent=`Re-spread for level ${state.level}`; }
+  $("hBuild").textContent=A?A.n:"Custom build";
+  // only speak up when the level and the points don't match any more
+  $("exampleBanner").hidden=!(A&&state.example&&state.level!==state.archLevel);
+  if(A){ $("bannerText").innerHTML=`You changed to level ${state.level}. Your points are still set for level ${state.archLevel}.`;
+    const rb=$("btnRespread"); rb.hidden=state.level===state.archLevel; rb.textContent=`Update to level ${state.level}`; }
   renderArch();
   $("archLevel").value=ui.archLevel;
   $("charName").value=state.name; $("charLevel").value=state.level; $("partySize").value=state.party;
@@ -1886,26 +1926,27 @@ function render(){
   $("memBudget").className="budget "+(D.memUsed>D.memSlots?"over":D.memUsed<D.memSlots?"left":"ok");
   const bar=$("memBar"); bar.classList.toggle("over",D.memUsed>D.memSlots);
   bar.firstElementChild.style.width=Math.min(100,D.memUsed/Math.max(1,D.memSlots)*100)+"%";
-  $("schoolChips").innerHTML=[["all","All schools"],...SCHOOL_KEYS.map(k=>[k,`${SCHOOLS[k].n}<span class="lvl" title="Your level">${lv(k)}</span>`])].map(([k,n])=>`<button type="button" class="chip" data-school="${k}" aria-pressed="${ui.school===k}">${n}</button>`).join("");
-  $("typeChips").innerHTML=[["all","All"],["single","Single target"],["multi","Multi-target"],["aoe","Area"],["support","Support"],["summon","Summon"],["combo","Crafted combos"]].map(([k,n])=>`<button type="button" class="chip" data-type="${k}" aria-pressed="${ui.type===k}">${n}</button>`).join("");
+  $("skillSchool").innerHTML=[["all","All schools"],...SCHOOL_KEYS.map(k=>[k,`${SCHOOLS[k].n} (you have ${lv(k)})`])].map(([k,n])=>`<option value="${k}"${ui.school===k?" selected":""}>${n}</option>`).join("");
+  $("typeChips").innerHTML=[["all","All"],["single","Single target"],["multi","Multi-target"],["aoe","Area"],["support","Support"],["summon","Summon"],["combo","Crafted"]].map(([k,n])=>`<button type="button" class="chip" data-type="${k}" aria-pressed="${ui.type===k}">${n}</button>`).join("");
   const q=ui.q.toLowerCase();
   $("skTierChips").innerHTML=[["all","All"],["Starter","Starter"],["Novice","Novice"],["Adept","Adept"],["Master","Master"],["None","Other"]].map(([k,n])=>`<button type="button" class="chip" data-stier="${k}" aria-pressed="${(ui.stier||"all")===k}">${n}</button>`).join("");
   $("skillSort").value=ui.ssort||"req";
-  $("showChips").innerHTML=[["all","Every skill"],["avail","Learnable now"],["mem","Memorised"]].map(([k,n])=>`<button type="button" class="chip" data-sshow="${k}" aria-pressed="${(ui.sshow||"all")===k}">${n}</button>`).join("");
+  $("showChips").innerHTML=[["avail","I can learn now"],["all","Every skill"]].map(([k,n])=>`<button type="button" class="chip" data-sshow="${k}" aria-pressed="${ui.sshow===k}">${n}</button>`).join("");
   const SORT={req:(a,b)=>a.reqs[0][1]-b.reqs[0][1]||a.n.localeCompare(b.n),name:(a,b)=>a.n.localeCompare(b.n),ap:(a,b)=>a.ap-b.ap||a.n.localeCompare(b.n),mem:(a,b)=>a.mem-b.mem||a.n.localeCompare(b.n),sp:(a,b)=>(b.sp||0)-(a.sp||0)||a.n.localeCompare(b.n),school:(a,b)=>(SCHOOLS[a.s]?.n||"").localeCompare(SCHOOLS[b.s]?.n||"")||a.reqs[0][1]-b.reqs[0][1]||a.n.localeCompare(b.n)};
-  const list=SKILLS.filter(s=>((ui.stier||"all")==="all"||s.tier===ui.stier)&&(ui.sshow!=="avail"||reqMet(s,lv)&&weaponAllows(s)&&s.blv<=state.level)&&(ui.sshow!=="mem"||state.skills.includes(s.id))&&(ui.school==="all"||s.reqs.some(r=>r[0]===ui.school))&&(ui.type==="all"||(ui.type==="combo"?s.combo:s.t===ui.type))&&(!q||s.n.toLowerCase().includes(q)||s.d.toLowerCase().includes(q))).sort(SORT[ui.ssort||"req"]||SORT.req);
+  const list=SKILLS.filter(s=>((ui.stier||"all")==="all"||s.tier===ui.stier)&&(q||ui.sshow!=="avail"||!state.skills.includes(s.id)&&reqMet(s,lv)&&weaponAllows(s)&&s.blv<=state.level)&&(ui.school==="all"||s.reqs.some(r=>r[0]===ui.school))&&(ui.type==="all"||(ui.type==="combo"?s.combo:s.t===ui.type))&&(!q||s.n.toLowerCase().includes(q)||s.d.toLowerCase().includes(q))).sort(SORT[ui.ssort||"req"]||SORT.req);
   const needTxt=s=>s.reqs.filter(([k,l])=>lv(k)<l).map(([k,l])=>`${SCHOOLS[k]?.n||COMBAT_NAME[k]||k} ${l}`).join(" + ");
   const state_=s=>state.skills.includes(s.id)?"mem":!reqMet(s,lv)?"lock":!weaponAllows(s)?"weap":"learn";
   const card=s=>{ const st_=state_(s);
     const typeLabel={single:"Single",multi:"Multi",aoe:"Area",support:"Support",summon:"Summon"}[s.t];
-    const tag=st_==="mem"?`<span class="ok">✓ Memorised · tap to remove</span>`:st_==="lock"?`<span class="why">Needs ${esc(needTxt(s))}</span>`:st_==="weap"?`<span class="why">Needs a ${esc(WREQ[s.wreq].toLowerCase())}</span>`:`<span>${reqText(s)}</span>`+(s.blv>state.level?`<span class="why">Book from level ${s.blv}</span>`:"");
+    const tag=st_==="mem"?`<span class="ok">Tap to remove</span>`:st_==="lock"?`<span class="why">Needs ${esc(needTxt(s))}</span>`:st_==="weap"?`<span class="why">Needs a ${esc(WREQ[s.wreq].toLowerCase())}</span>`:`<span>${reqText(s)}</span>`+(s.blv>state.level?`<span class="why">Book from level ${s.blv}</span>`:"");
     return `<button type="button" class="sk${st_==="mem"?" mem":""}${st_==="lock"||st_==="weap"?" locked":""}" data-skill="${s.id}" data-tip="skill:${s.id}" aria-pressed="${st_==="mem"}">
       ${icon(s.s,s.t,s.sp>0,40,s.n,s.icon)}<div class="t"><b>${s.n}</b><span>${s.d}</span>
-      <div class="meta"><span class="tag ${s.t}">${typeLabel}</span>${s.sp?`<span class="tag src">${s.sp} SP</span>`:""}<span>${s.ap} AP</span><span>${s.mem} mem</span>${s.combo?`<span class="tag">Combo</span>`:""}${tag}</div>${s.combo?`<div class="rcp">Craft: ${recipeText(s)}</div>`:""}</div></button>`; };
-  const groups=[["mem",`Memorised`,`${D.memUsed} / ${D.memSlots} memory used`],["learn","You can learn these",D.memUsed>=D.memSlots?"memory is full: remove one to add another":"enough school points and the right weapon"],["weap","Wrong weapon for this build","you have the points, but not the weapon it needs"],["lock","Not enough school points yet",""]];
+      <div class="meta"><span class="tag ${s.t}">${typeLabel}</span>${s.sp?`<span class="tag src">${s.sp} SP</span>`:""}<span>${s.ap} AP</span><span>${s.mem} mem</span>${s.combo?`<span class="tag">Crafted</span>`:""}${tag}</div></div></button>`; };
+  const groups=[["mem",`Memorised`,`${D.memUsed} / ${D.memSlots} memory used`],["learn","You can learn these",D.memUsed>=D.memSlots?"memory is full: remove one to add another":""],["weap","Wrong weapon for this build","you have the points, but not the weapon it needs"],["lock","Not enough school points yet",""]];
   $("skillList").innerHTML=list.length?groups.map(([k,t,sub])=>{ const g=list.filter(s=>state_(s)===k); return g.length?`<div class="skhead"><span>${t} (${g.length})</span><small>${sub}</small></div>`+g.map(card).join(""):""; }).join("")
-    :`<p class="note">No skills match this filter.</p>`;
-  renderRecipes();
+    :`<p class="note">Nothing here. Try Every skill, or clear your filters.</p>`;
+  fcount("skFc",[ui.type,ui.stier||"all"].filter(v=>v!=="all").length);
+  renderMySkills(card); renderBench();
 
   renderGear();
   renderGuide();
@@ -2020,6 +2061,7 @@ function renderArch(){
   const pages=Math.max(1,Math.ceil(list.length/ARCH_PAGE)); ui.apage=Math.min(Math.max(1,ui.apage),pages);
   const from=(ui.apage-1)*ARCH_PAGE, shown=list.slice(from,from+ARCH_PAGE);
   $("archCount").textContent=list.length?`${from+1}–${from+shown.length} of ${list.length} archetypes${list.length<ARCHETYPES.length?` (${ARCHETYPES.length} total)`:""}`:`0 of ${ARCHETYPES.length} archetypes`;
+  fcount("archFc",[ui.atier,ui.afam,ui.admg,ui.astat,ui.arange,ui.aschool,ui.arace,ui.aorigin,ui.aparty].filter(v=>v!=="all").length);
   $("archClear").hidden=!(ui.atier!=="all"||ui.role!=="all"||ui.afam!=="all"||ui.admg!=="all"||ui.astat!=="all"||ui.arange!=="all"||ui.aschool!=="all"||ui.arace!=="all"||ui.aorigin!=="all"||ui.aparty!=="all"||ui.aq);
   $("archCards").innerHTML=shown.length?shown.map(a=>{
     const schools=a.plan.filter(([k,t])=>SCHOOLS[k]&&t>=3).map(([k])=>k); const s=sc(a);
@@ -2103,6 +2145,7 @@ function renderGear(){
   let pool=itemsForSlot(sl);
   const cats=[...new Set(pool.map(g=>g.cat))].sort();
   if(ui.gcat!=="all"&&!cats.includes(ui.gcat)) ui.gcat="all";
+  fcount("gearFc",[ui.gcat,ui.gattr,ui.gact].filter(v=>v!=="all").length);
   $("gearSource").innerHTML=[["all","All items"],["unique","Uniques"],["base","Base types"]].map(([k,n])=>`<button type="button" class="chip" data-gsrc="${k}" aria-pressed="${ui.gsrc===k}">${n}</button>`).join("");
   $("gearCats").innerHTML=[["all","All types"],...cats.map(c=>[c,c])].map(([k,n])=>`<button type="button" class="chip" data-gcat="${k}" aria-pressed="${ui.gcat===k}">${n}</button>`).join("");
   $("gearAttrs").innerHTML=[["all","Any stat"],["str","Strength"],["fin","Finesse"],["int","Intelligence"],["con","Constitution"]].map(([k,n])=>`<button type="button" class="chip" data-gattr="${k}" aria-pressed="${ui.gattr===k}">${n}</button>`).join("");
@@ -2126,7 +2169,7 @@ const ATTR_LONG=Object.fromEntries(ATTRS.map(a=>[a[0],a[1]]));
 const CIVIL_NAME=Object.fromEntries(CIVIL.map(c=>[c[0],c[1]]));
 function renderMates(){
   const n=Math.max(1,Math.min(3,(state.party||4)-1)), opts=[...ARCHETYPES].sort((x,y)=>x.n.localeCompare(y.n));
-  $("guideMates").innerHTML=`<span class="note" style="margin:0;flex:1 1 100%">Teammates' builds: their best uniques are shared out fairly, so you aren't both hunting the same item.</span>`+
+  $("guideMates").innerHTML=`<span class="note" style="margin:0;flex:1 1 100%">Pick your friends' builds so you aren't both hunting the same item.</span>`+
     Array.from({length:n},(_,i)=>`<label class="field" style="flex:1 1 160px">Teammate ${i+1}<select data-mate="${i}"><option value="">None</option>${opts.map(a=>`<option value="${a.id}"${MATES[i]===a.id?" selected":""}>${esc(a.n)}</option>`).join("")}</select></label>`).join(""); }
 function renderGuide(){
   renderMates();
@@ -2148,7 +2191,7 @@ function renderGuide(){
   const prevTal=startSt?startSt.talents:[], prevSk=startSt?startSt.skills:[];
   const talRow=end.talents.map(t=>`<span class="bpill${prevTal.includes(t)?"":" new"}" data-tip="talent:${t}" tabindex="0">${esc(TALENT_BY_ID[t].n)}</span>`).join("");
   const skRow=end.skills.map(id=>`<span class="bpill${prevSk.includes(id)?"":" new"}" data-tip="skill:${id}" tabindex="0">${esc(SKILL_BY_ID[id].n)}</span>`).join("");
-  let h=`<div class="gsum"><div class="gsum-h"><b>${esc(A.n)}</b><span>End of Act ${act.n} · level ${act.to}</span></div>
+  let h=`<div data-sub="guide:sum"><div class="gsum"><div class="gsum-h"><b>${esc(A.n)}</b><span>End of Act ${act.n} · level ${act.to}</span></div>
     <p class="note" style="margin:4px 0 0">${act.note} Green numbers and highlighted names are what's new this act.${A.lw?" Lone Wolf doubles what you put into attributes and combat abilities (except Polymorph), so the big numbers are what you invest and \"in game\" is what you end up with.":""}</p>
     <div class="bgrp">Attributes</div><div class="bstats">${attrRow}</div>
     <div class="bgrp">Combat abilities</div><div class="bstats">${combRow}</div>
@@ -2156,7 +2199,7 @@ function renderGuide(){
     <div class="bgrp">Talents</div><div class="bpills">${talRow||`<span class="note" style="margin:0">None yet</span>`}</div>
     <div class="bgrp">Skills memorised</div><div class="bpills">${skRow}</div>
     <button class="btn primary" type="button" data-guideload="${act.n}" style="margin-top:12px">Load this Act ${act.n} build with its gear</button></div>
-    <div class="gsum" style="margin-top:10px">${howToPlay(A,end,8)}</div>`;
+    <div class="gsum" style="margin-top:10px">${howToPlay(A,end,8)}</div></div>`;
   // gear goals
   const lookTxt=G.look.map(k=>ATTR_LONG[k]||COMBAT_NAME[k]||k).join(", ");
   const N=Object.fromEntries(GEAR_SLOTS);
@@ -2177,11 +2220,12 @@ function renderGuide(){
         bSlots.forEach(sl=>{ const r=GEAR_BY_ID[G.gear[sl].id]; (ALL_GEAR.some(u=>toMate.has(u.id)&&slotAccepts(sl,u)&&(["amulet","ring1","ring2","belt"].includes(sl)||u.cat===r.cat))?mateSl:noneSl).push(r.n.toLowerCase()); });
         return (noneSl.length?`There's no named ${esc(or(noneSl))} worth wearing by this point in the game. `:"")+(mateSl.length?`The named ${esc(mateSl.length>1?mateSl.slice(0,-1).join(", ")+" and "+mateSl[mateSl.length-1]:mateSl[0])} went to your teammates. `:"")+"These come from random loot and traders."; })()}${(()=>{ const nr=bSlots.filter(sl=>G.gear[sl].near).map(sl=>{ const n=G.gear[sl].near, u=GEAR_BY_ID[n.id]; return `${esc(u.n)} (${esc(N[sl].toLowerCase())}, ${esc(u.where||"")}) needs about ${n.req} ${esc(ATTR_NAME[n.attr])}, ${n.need} more than this build has`; }); return nr.length?` Closest named pieces you can't wear yet: ${nr.join("; ")}.`:""; })()}${(()=>{ const nx=[...new Set(bSlots.map(sl=>G.gear[sl].next).filter(Boolean))].map(id=>GEAR_BY_ID[id]); return nx.length?` First named ones to look out for: ${nx.map(u=>`${esc(u.n)} (${esc(N[GEAR_SLOTS.find(([s])=>slotAccepts(s,u))[0]].toLowerCase())}, ${esc(ACT_NAME(itemActGuess(u)))}, Lv ${u.lvl})`).join("; ")}.`:""; })()} ${esc([...new Set(bSlots.map(sl=>ROLL_SHOP[GEAR_BY_ID[G.gear[sl].id].cat]||(["amulet","ring1","ring2","belt"].includes(sl)?ROLL_SHOP.Jewellery:"")))].join(""))}This act's traders: ${esc(act.shops)}. Trader stock re-rolls every time you level up, so check back. Look for ${esc(lookTxt)}.</small></div></div>`; }
   const nGot=GEAR_SLOTS.filter(([sl])=>G.gear[sl]&&GEAR_BY_ID[G.gear[sl].id].unique&&got[G.gear[sl].id]).length;
-  h+=`<div class="gh">Gear goals for Act ${act.n} <span>${nGot}/${G.uniques} uniques found</span></div><div class="ggear">${rowsG}</div>`;
+  h+=`<div data-sub="guide:gear"><div class="gh">Gear goals for Act ${act.n} <span>${nGot}/${G.uniques} uniques found</span></div><div class="ggear">${rowsG}</div>`;
   if(G.mates&&G.gaveUp){ const left=G.gaveUp.filter(x=>x.to>0).map(x=>`${esc(GEAR_BY_ID[x.id].n)} (${esc(ARCH_BY_ID[G.mates[x.to-1]].n)})`);
     h+=`<p class="note" style="margin:8px 0 0">${left.length?`Left for your teammates, who need them more: ${left.join(", ")}.`:"No conflicts with your teammates' gear this act."}</p>`; }
   // level by level
-  h+=`<div class="gh">Level by level</div>`;
+  h+=`<p class="note">Locations come from the game's level data and the Fextralife and dos2.wiki item pages. "Exact spot not confirmed" means only the area is known.</p></div><div data-sub="guide:levels">`;
+  const lvRows=[];
   for(let L=act.from;L<=act.to;L++){ const r=D.rows[L-1]; const parts=[];
     if(L===1) parts.push(`<div class="gnote">Character creation. Pick these, plus your race's free talent.</div>`);
     if(r.attrs.length) parts.push(`<div><span class="gk">Attributes</span>${plus(r.attrs,ATTR_LONG)}</div>`);
@@ -2191,19 +2235,43 @@ function renderGuide(){
     const knew=id=>D.rows.slice(0,L-1).some(x=>x.learn.includes(id)), fresh=r.learn.filter(id=>!knew(id)), back=r.learn.filter(knew);
     if(back.length) parts.push(`<div><span class="gk">Memorise again</span>${back.map(id=>esc(SKILL_BY_ID[id].n)).join(", ")} <span class="gnote">(you already know ${back.length>1?"these":"it"}; no new book needed)</span></div>`);
     if(fresh.length) parts.push(`<div><span class="gk">${L===1?"Skills":"Learn"}</span>${fresh.map(id=>{const s=SKILL_BY_ID[id];return `<span data-tip="skill:${id}" tabindex="0">${esc(s.n)}${s.sp?` <em class="gsrc">Source</em>`:""}</span>`;}).join(", ")}</div>`);
-    fresh.map(id=>SKILL_BY_ID[id]).filter(s=>s.combo).forEach(s=>parts.push(`<div><span class="gk">Craft</span>${esc(s.n)}: ${recipeText(s)}${s.sp?`, such as ${s.reqs.map(q=>sourceBooks(q[0])[0]).map(b=>`${esc(b.n)} (${SCHOOLS[b.s].n})`).join(" or ")}`:L<=9?`. In Fort Joy, ${s.reqs.map(q=>`${BOOK_SHOP[q[0]]} sells ${SCHOOLS[q[0]].n}`).join(" and ")}`:""}.</div>`));
+    fresh.map(id=>SKILL_BY_ID[id]).filter(s=>s.combo).forEach(s=>parts.push(`<div><span class="gk"></span>${craftBtn(s)}</div>`));
     if(r.drop.length) parts.push(`<div><span class="gk">Unmemorise</span>${r.drop.map(id=>esc(SKILL_BY_ID[id].n)).join(", ")}</div>`);
-    h+=`<div class="glv"><div class="glv-n">Lv ${L}</div><div class="glv-b">${parts.join("")||`<div class="gnote">Nothing new to spend.</div>`}</div></div>`; }
-  h+=`<p class="note">Skills listed are the ones to keep memorised. Each one is listed no earlier than the level its book starts appearing in the game files. Buy books from traders as they appear, or craft the combo ones; if one isn't stocked yet, take the next skill on the list and come back. Item levels come from the game files. Locations come from the game's level data plus the Fextralife and dos2.wiki item pages; "exact spot not confirmed" means only the area is known. Uniques marked Location unknown have no recorded place; they are listed in the act that matches their item level.</p>`;
-  $("guideBody").innerHTML=h;
+    lvRows.push([L,`<div class="glv${L===state.level+1?" next":""}"><div class="glv-n">${L===state.level+1?"<b>Next</b>":""}Level ${L}</div><div class="glv-b">${parts.join("")||`<div class="gnote">Nothing new to spend.</div>`}</div></div>`]); }
+  const past=lvRows.filter(x=>x[0]<=state.level), todo=lvRows.filter(x=>x[0]>state.level);
+  if(past.length) h+=`<details class="fmore"${todo.length?"":" open"}><summary>${past.length>1?`Levels ${past[0][0]} to ${past[past.length-1][0]}`:`Level ${past[0][0]}`}, already reached</summary>${past.map(x=>x[1]).join("")}</details>`;
+  h+=todo.map(x=>x[1]).join("");
+  h+=`<p class="note">If a trader does not have a book yet, check again after you level up.</p></div>`;
+  $("guideBody").innerHTML=h; applySubs();
 }
-function renderRecipes(){
-  const a=state.archetype&&ARCH_BY_ID[state.archetype], mine=s=>state.skills.includes(s.id)||!!(a&&a.k.includes(s.id)), q=($("recipeSearch").value||"").trim().toLowerCase();
-  const EL=["pyro","hydro","aero","geo"];
-  const row_=s=>`<div class="rr${mine(s)?" mine":""}"><b data-tip="skill:${s.id}" tabindex="0">${esc(s.n)}</b><span>${s.reqs.map(k=>SCHOOLS[k[0]].n+(s.sp?"":" book")).join(" + ")}${s.sp?" <em>one or both Source books</em>":""}</span><small>Needs ${reqText(s)}${mine(s)?" · in your build":""}</small></div>`;
-  const all=SKILLS.filter(s=>s.combo&&(!q||(s.n+" "+reqText(s)).toLowerCase().includes(q))).sort((x,y)=>mine(y)-mine(x)||EL.indexOf(x.reqs[0][0])-EL.indexOf(y.reqs[0][0])||(x.sp>0)-(y.sp>0)||x.n.localeCompare(y.n));
-  const src=SCHOOL_KEYS.filter(k=>!q||SCHOOLS[k].n.toLowerCase().includes(q)||all.some(s=>s.sp&&s.reqs.some(r=>r[0]===k)));
-  $("recipeList").innerHTML=(all.map(row_).join("")||`<p class="note">No recipe matches.</p>`)+(src.length?`<div class="rh">Which books count as Source books</div>`+src.map(k=>`<div class="rr"><b>${SCHOOLS[k].n}</b><span>${sourceBooks(k).map(b=>`${esc(b.n)} (Lv ${b.blv})`).join(", ")}</span></div>`).join(""):""); }
+// ---- My skills: what you have, then what to get next
+function nextSkills(){ const A=state.archetype&&ARCH_BY_ID[state.archetype]; if(!A) return []; const D=guideData(A), now=D.rows[state.level-1].st.skills, seen=new Set(state.skills), out=[];
+  D.rows.forEach(r=>r.learn.forEach(id=>{ if(seen.has(id)||(r.L<=state.level&&!now.includes(id))) return; seen.add(id); out.push([Math.max(r.L,state.level),SKILL_BY_ID[id]]); })); return out.sort((x,y)=>x[0]-y[0]); }
+function renderMySkills(card){ const mem=state.skills.map(id=>SKILL_BY_ID[id]).filter(Boolean), nx=nextSkills().slice(0,6);
+  $("mySkills").innerHTML=(mem.length?`<h3 class="h3">Memorised</h3><div class="skills">${mem.map(card).join("")}</div>`:`<p class="note">No skills yet. Open All skills to add some.</p>`)+
+    (nx.length?`<h3 class="h3">Get next</h3><ul class="nextl">${nx.map(([L,s])=>`<li><span class="nlv">${L===state.level?"Now":`Level ${L}`}</span>${icon(s.s,s.t,s.sp>0,36,s.n,s.icon)}<div><b data-tip="skill:${s.id}" tabindex="0">${esc(s.n)}</b>${s.combo?craftBtn(s):`<small>Buy the book${L<=9&&s.blv<=4?` from ${BOOK_SHOP[s.s]} in Fort Joy`:` from a ${SCHOOLS[s.s].n} trader`}</small>`}</div></li>`).join("")}</ul>`:""); }
+// ---- crafting bench: pick two books, see what you get
+const BENCH_E=["pyro","hydro","aero","geo"], BENCH_O=["necro","war","scound","hunt","poly","summon"];
+const benchGet=(e,o,src)=>SKILLS.find(s=>s.combo&&s.reqs[0][0]===e&&s.reqs[1][0]===o&&!!s.sp===src);
+const schoolTile=k=>`<svg class="stile" viewBox="0 0 24 24" aria-hidden="true" style="--sc:${SCHOOLS[k].c}"><path d="${SCHOOLS[k].g}"${k==="hunt"?' stroke="#fff" stroke-width="2"':""}/></svg>`;
+function benchShow(id){ const s=SKILL_BY_ID[id]; ui.bE=s.reqs[0][0]; ui.bO=s.reqs[1][0]; ui.bPick=id; }
+function renderBench(){
+  const A=state.archetype&&ARCH_BY_ID[state.archetype], mine=SKILLS.filter(s=>s.combo&&(state.skills.includes(s.id)||(A&&A.k.includes(s.id)))).sort((x,y)=>(x.sp>0)-(y.sp>0));
+  if(!ui.bE){ if(mine[0]) benchShow(mine[0].id); else { ui.bE="pyro"; ui.bO="necro"; } }
+  const pick=(side,k,on)=>`<button type="button" class="bk" data-bench="${side}:${k}" aria-pressed="${on}">${schoolTile(k)}<span>${SCHOOLS[k].n}</span></button>`;
+  const out=(s,how)=>{ const miss=s.reqs.filter(([k,l])=>lv(k)<l).map(([k,l])=>`${SCHOOLS[k].n} ${l}`), have=state.skills.includes(s.id);
+    return `<article class="bres${ui.bPick===s.id?" on":""}"><p class="how">${how}</p><div class="bres-h">${icon(s.s,s.t,s.sp>0,48,s.n,s.icon)}<div><h3>${esc(s.n)}</h3><small>${s.ap} AP${s.sp?`, ${s.sp} Source`:""}</small></div></div><p>${esc(s.d)}</p>
+      ${s.sp?`<details class="srcb"><summary>Which books are Source books?</summary>${s.reqs.map(([k])=>`<p><b>${SCHOOLS[k].n}</b> ${sourceBooks(k).map(b=>`${esc(b.n)} (level ${b.blv})`).join(", ")}</p>`).join("")}</details>`:""}
+      <p class="bst_ ${have||!miss.length?"good":"warn"}">${have?"In My skills":miss.length?`To use it, get ${miss.join(" and ")}`:"You can use this now"}</p></article>`; };
+  const n=benchGet(ui.bE,ui.bO,false), sr=benchGet(ui.bE,ui.bO,true);
+  $("bench").innerHTML=`<h2 class="bh">Craft a skill book</h2><p class="note" style="margin:0 0 14px">Combine two skill books to make a new one. Any book from the school works, so use cheap ones. Both get used up.</p>
+    ${mine.length?`<div class="fgroup"><span>In your build</span><div class="chips">${mine.map(s=>`<button type="button" class="chip" data-craft="${s.id}" aria-pressed="${ui.bPick?ui.bPick===s.id:s.reqs[0][0]===ui.bE&&s.reqs[1][0]===ui.bO}">${esc(s.n)}</button>`).join("")}</div></div>`:""}
+    <div class="bench"><div class="bside" role="group" aria-label="First book"><h3>First book</h3><div class="bks">${BENCH_E.map(k=>pick("e",k,ui.bE===k)).join("")}</div></div><div class="bplus" aria-hidden="true">+</div>
+    <div class="bside" role="group" aria-label="Second book"><h3>Second book</h3><div class="bks">${BENCH_O.map(k=>pick("o",k,ui.bO===k)).join("")}</div></div></div>
+    <div class="bouts" aria-live="polite">${out(n,"With two ordinary books")}${out(sr,"If at least one is a Source book")}</div>
+    ${state.level<=9?`<p class="note">In Fort Joy, ${BOOK_SHOP[ui.bE]} sells ${SCHOOLS[ui.bE].n} books and ${BOOK_SHOP[ui.bO]} sells ${SCHOOLS[ui.bO].n} books.</p>`:""}
+    <label class="field bfind">Looking for a certain skill?<select id="benchFind"><option value="">Choose a crafted skill</option>${SKILLS.filter(s=>s.combo).sort((x,y)=>x.n.localeCompare(y.n)).map(s=>`<option value="${s.id}"${ui.bPick===s.id?" selected":""}>${esc(s.n)}</option>`).join("")}</select></label>`; }
+const fcount=(id,n)=>{ const el=$(id); el.hidden=!n; el.textContent=n||""; };
 function gearSheet(){
   const {tot,grants}=gearBonuses(state);
   const eqs=GEAR_SLOTS.filter(([sl])=>state.gear[sl]);
@@ -2394,7 +2462,7 @@ function tipHTML(key){
     const cd=s.cd<0?"Once per combat":s.cd>0?`${s.cd} turn${s.cd>1?"s":""}`:"None";
     return `<div class="th">${icon(s.s,s.t,s.sp>0,44,s.n,s.icon)}<div><h4>${s.n}</h4><small>${s.reqs.map(r=>SCHOOLS[r[0]].n).join(" + ")}${s.combo?" · Crafted combo":""}${s.sp?" · Source skill":""}${s.tier&&s.tier!=="None"?" · "+s.tier:""}</small></div></div>
     <dl class="stats">${row("Requires",reqText(s))}${row("AP",s.ap)}${row("Source Points",s.sp||"0")}${row("Memory",s.mem)}${row("Cooldown",cd)}${WREQ[s.wreq]?row("Weapon",WREQ[s.wreq]):""}${row("Targets",TYPE_TEXT[s.t])}${dmg?row("Scales with",SCALES[s.s]):""}</dl>
-    <p>${esc(s.d)}</p>${s.sd?`<p class="tn">${esc(s.sd)}</p>`:""}<div class="tsec">Skill book</div>${s.combo?`<p class="tn"><b>Craft:</b> ${recipeText(s)}.</p>${recipeSource(s).map(x=>`<p class="tn">${esc(x)}</p>`).join("")}`:`<p class="tn">Traders stock it from level ${s.blv}.${s.blv<=4?` In Fort Joy: ${BOOK_SHOP[s.s]}.`:""}</p>`}${s.u&&r.undead?`<p class="tn warn">Undead: ${s.u}</p>`:""}${status}`;
+    <p>${esc(s.d)}</p>${s.sd?`<p class="tn">${esc(s.sd)}</p>`:""}<div class="tsec">Skill book</div>${s.combo?`<p class="tn">Craft it: ${recipeText(s)}.</p>`:`<p class="tn">Traders stock it from level ${s.blv}.${s.blv<=4?` In Fort Joy: ${BOOK_SHOP[s.s]}.`:""}</p>`}${s.u&&r.undead?`<p class="tn warn">Undead: ${s.u}</p>`:""}${status}`;
   }
   if(kind==="gear"){ return gearTipHTML(GEAR_BY_ID[id],null); }
   if(kind==="slot"){ const eq=state.gear[id]; return eq?gearTipHTML(GEAR_BY_ID[eq.id],eq):""; }
@@ -2446,7 +2514,6 @@ function tipHTML(key){
   }
   return "";
 }
-$("recipeSearch").addEventListener("input",renderRecipes);
 let tipKey=null;
 function showTip(el){
   const key=el.dataset.tip; const html=tipHTML(key); const tip=$("tip");
@@ -2478,9 +2545,18 @@ function refreshTipAfterRender(){
 const PHONE=matchMedia("(max-width:760px)");
 const MGROUP={stepArch:"builds",stepChar:"char",stepPreset:"char",stepAttr:"char",stepCombat:"char",stepCivil:"char",stepTalents:"char",stepSkills:"skills",stepGear:"gear",stepGuide:"guide",sheet:"sheet"};
 Object.entries(MGROUP).forEach(([id,g])=>{ const el=$(id); if(el) el.dataset.mg=g; });
-document.querySelector(".msub").dataset.mg="char"; document.querySelector("main > footer").dataset.mg="sheet";
+
+// Views inside a tab. Every tab uses the same control, and the last view is remembered.
+const SUBS={char:[["basics","Race and class"],["points","Points"],["talents","Talents"]],skills:[["mine","My skills"],["all","All skills"],["craft","Craft books"]],guide:[["levels","Level by level"],["gear","Gear to find"],["sum","Overview"]]};
+let SUB={char:"points",skills:"mine",guide:"levels"}; try{ const o=JSON.parse(localStorage.getItem(STORE_KEY+"-sub"))||{}; for(const k in SUBS) if(SUBS[k].some(x=>x[0]===o[k])) SUB[k]=o[k]; }catch(e){}
+function applySubs(){ const tab=document.body.dataset.mtab, list=SUBS[tab], nav=$("subnav"); nav.hidden=!list;
+  let left={}; if(state&&tab==="char"){ const D=derive(); left={points:Math.max(0,D.attrBudget-D.attrUsed)+Math.max(0,D.combatBudget-D.combatUsed)+Math.max(0,D.civilBudget-D.civilUsed),talents:Math.max(0,D.talentSlots-state.talents.length)}; }
+  if(list) nav.innerHTML=list.map(([k,n])=>`<button type="button" data-subtab="${k}" aria-current="${SUB[tab]===k?"page":"false"}">${n}${left[k]?`<b title="${left[k]} to spend">${left[k]}</b>`:""}</button>`).join("");
+  document.querySelectorAll("[data-sub]").forEach(el=>el.classList.toggle("suboff",!el.dataset.sub.split(" ").some(x=>{ const [a,b]=x.split(":"); return SUB[a]===b; }))); }
+function setSub(tab,k){ SUB[tab]=k; try{localStorage.setItem(STORE_KEY+"-sub",JSON.stringify(SUB))}catch(e){} hideTip(); applySubs(); }
+document.querySelector("main > footer").dataset.mg="sheet";
 function setMTab(t,scroll){ document.body.dataset.mtab=t; document.querySelectorAll("#mtabs button,#dtabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.mtab===t?"page":"false"));
-  try{localStorage.setItem(STORE_KEY+"-mtab",t)}catch(e){} hideTip(); if(scroll) window.scrollTo({top:0}); }
+  try{localStorage.setItem(STORE_KEY+"-mtab",t)}catch(e){} hideTip(); applySubs(); if(scroll) window.scrollTo({top:0}); }
 function updateMTabDots(){ const D=derive(); const left=(D.attrBudget-D.attrUsed)+(D.combatBudget-D.combatUsed)+(D.civilBudget-D.civilUsed)+(D.talentSlots-state.talents.length);
   const memLeft=D.memSlots-D.memUsed; const eq=GEAR_SLOTS.filter(([k])=>state.gear[k]).length;
   const set=(t,v)=>{ const d=document.querySelector(`#mtabs [data-mtab="${t}"] .dot`); if(!d) return; d.hidden=!v; d.textContent=v||""; };
@@ -2498,6 +2574,10 @@ document.addEventListener("click",e=>{
   if(PHONE.matches&&lastPointer==="touch"&&tipEl&&b===tipEl&&!b.dataset.gslot){
     if(tapArmed!==tipEl.dataset.tip){ showTip(tipEl); tapArmed=tipEl.dataset.tip; return; } }
   const ds=b.dataset;
+  document.querySelector(".menu").open=false;
+  if(ds.subtab){ setSub(document.body.dataset.mtab,ds.subtab); return; }
+  if(ds.craft){ benchShow(ds.craft); renderBench(); if(document.body.dataset.mtab!=="skills"||SUB.skills!=="craft"){ SUB.skills="craft"; setMTab("skills",true); } document.querySelector(`#bench [data-craft="${ds.craft}"]`)?.focus({preventScroll:true}); return; }
+  if(ds.bench){ const [side,k]=ds.bench.split(":"); ui[side==="e"?"bE":"bO"]=k; ui.bPick=null; renderBench(); document.querySelector(`[data-bench="${ds.bench}"]`).focus({preventScroll:true}); if(PHONE.matches&&side==="o") document.querySelector("#bench .bres").scrollIntoView({block:"nearest"}); return; }
   if(ds.origin){ const o=ORIGINS.find(x=>x.id===ds.origin), A0=state.archetype&&ARCH_BY_ID[state.archetype];
     // a loaded build the new origin can play is rebuilt for that origin instead of being reset to the origin's preset
     if(o.race&&A0&&originCanPlay(o.id,A0)){ state=buildArchetype(A0,state.archLevel||state.level,{origin:o.id,race:o.race,party:state.party,gear:state.gear}); state.name=o.n; state.example=true; toast(`${A0.n} kept, now as ${o.n}`); }
@@ -2508,7 +2588,7 @@ document.addEventListener("click",e=>{
     // an origin character keeps playing any build that suits their race (Fane can load any undead build)
     const keepO=!O&&state.origin!=="custom"&&A0.races.includes(ORIGIN_RACE[state.origin])?ORIGINS.find(o=>o.id===state.origin):null, OO=O||keepO;
     state=buildArchetype(A0,ui.archLevel,{origin:OO?OO.id:"custom",race:OO?OO.race:state.race,party:A0.lw?Math.min(state.party,2):state.party,gear:state.gear});
-    if(OO) state.name=OO.n; state.example=true; ui.guideAct=null;
+    if(OO) state.name=OO.n; state.example=true; ui.guideAct=null; ui.bE=null; ui.bPick=null;
     toast(`${A0.n} loaded${A0.lw?" (party set to 2)":""}${OO?` as ${OO.n}`:""}. Act-by-act plan in the Guide${PHONE.matches?" tab":" section"}`); }
   else if(ds.atier){ ui.atier=ds.atier; ui.apage=1; }
   else if(ds.apage){ ui.apage=+ds.apage; renderArch(); $("stepArch").scrollIntoView({block:"start",behavior:"smooth"}); return; }
@@ -2532,7 +2612,6 @@ document.addEventListener("click",e=>{
     if(ds.k==="combat"&&ds.key==="poly"&&Number(ds.d)<0){ /* attribute budget shrinks; flagged in build check */ }
   }
   else if(ds.talent){ const i=state.talents.indexOf(ds.talent); i>=0?state.talents.splice(i,1):state.talents.push(ds.talent); }
-  else if(ds.school){ ui.school=ds.school; }
   else if(ds.type){ ui.type=ds.type; }
   else if(ds.sshow){ ui.sshow=ds.sshow; }
   else if(ds.stier){ ui.stier=ds.stier; }
@@ -2540,14 +2619,14 @@ document.addEventListener("click",e=>{
     if(i>=0) state.skills.splice(i,1);
     else if(!reqMet(s,lv)){ toast(`Needs ${reqText(s)}`); return; }
     else if(!weaponAllows(s)){ toast(`${s.n} needs a ${WREQ[s.wreq].toLowerCase()}, and this build doesn't use one`); return; }
-    else state.skills.push(ds.skill); }
-  else if(ds.load!==undefined){ state=clean(JSON.parse(JSON.stringify(loadSaves()[+ds.load]))); if(state.archetype) fillMemory(); toast("Build loaded"); }
+    else { state.skills.push(ds.skill); toast(`${s.n} added to My skills`); } }
+  else if(ds.load!==undefined){ state=clean(JSON.parse(JSON.stringify(loadSaves()[+ds.load]))); if(state.archetype) fillMemory(); ui.guideAct=null; ui.bE=null; ui.archLevel=state.level; toast("Build loaded"); }
   else if(ds.del!==undefined){ const a=loadSaves(); a.splice(+ds.del,1); writeSaves(a); toast("Build deleted"); }
   else if(b.id==="btnFillMem"){ const n=fillMemory(); toast(n?`Added ${n} skill${n>1?"s":""} to fill your memory`:"No free memory, or no other skill this build can use"); }
   else if(b.id==="btnFresh"){ state=blankBuild(); applyPreset(state,"battlemage"); }
   else if(b.id==="btnExample"){ state=exampleBuild(); }
   else if(b.id==="hideBanner"){ state.example=false; }
-  else if(b.id==="btnRespread"&&state.archetype){ const keep={origin:state.origin,race:state.race,party:state.party,gear:state.gear}; state=buildArchetype(ARCH_BY_ID[state.archetype],state.level,keep); state.example=true; toast("Re-spread"); }
+  else if(b.id==="btnRespread"&&state.archetype){ const keep={origin:state.origin,race:state.race,party:state.party,gear:state.gear}; state=buildArchetype(ARCH_BY_ID[state.archetype],state.level,keep); state.example=true; toast(`Updated to level ${state.level}`); }
   else if(ds.oquick){ ui.aorigin=ds.oquick; ui.apage=1; }
   else if(ds.guideact){ ui.guideAct=+ds.guideact; }
   else if(ds.got){ const A=ARCH_BY_ID[state.archetype]; const o=loadGot(); const m=o[A.id]=o[A.id]||{}; if(m[ds.got]) delete m[ds.got]; else m[ds.got]=1; saveGot(o); }
@@ -2565,9 +2644,11 @@ document.addEventListener("click",e=>{
   render();
 });
 $("charName").addEventListener("input",e=>{state.name=e.target.value; renderSheet(derive()); save();});
-$("charLevel").addEventListener("change",e=>{state.level=+e.target.value; render();});
+$("charLevel").addEventListener("change",e=>{state.level=+e.target.value; if(state.archetype) state.example=true; ui.guideAct=null; ui.archLevel=state.level; render();});
 $("partySize").addEventListener("change",e=>{state.party=+e.target.value; render();});
 $("skillSearch").addEventListener("input",e=>{ui.q=e.target.value; render();});
+$("skillSchool").addEventListener("change",e=>{ui.school=e.target.value; render();});
+$("bench").addEventListener("change",e=>{ if(e.target.id==="benchFind"&&e.target.value){ benchShow(e.target.value); renderBench(); $("benchFind").focus({preventScroll:true}); } });
 $("skillSort").addEventListener("change",e=>{ui.ssort=e.target.value; render();});
 $("gearSearch").addEventListener("input",e=>{ui.gq=e.target.value; renderGear(); refreshTipAfterRender();});
 $("gearSort").addEventListener("change",e=>{ui.gsort=e.target.value; renderGear();});
@@ -2582,7 +2663,7 @@ $("archLevel").innerHTML=Array.from({length:LEVELS},(_,i)=>`<option value="${i+1
 $("archLevel").addEventListener("change",e=>{ui.archLevel=+e.target.value; renderArch();});
 $("charLevel").innerHTML=Array.from({length:LEVELS},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join("");
 
-state=load()||exampleBuild();
+state=load()||exampleBuild(); ui.archLevel=state.level||ui.archLevel;
 // builds saved before memory filling existed: top up spare memory once on open (adds only, never removes)
 try{ if(state.archetype) fillMemory(); }catch(e){}
 render();
