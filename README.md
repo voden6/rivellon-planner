@@ -40,6 +40,8 @@
 **Skills**
 - Every learnable skill and spell, with AP, Source cost, cooldown, memory cost and requirements.
 - A live memory counter and a check that flags anything your build can't use.
+- **Skill book recipes:** which two books to combine for all 48 crafted skills, on each skill, in a searchable list, and in the guide at the level you need it.
+- The level each skill book starts appearing, so no build tells you to learn a skill before you can get it.
 
 **Equipment**
 - An 11-slot loadout with all 215 unique items and every base item type.
@@ -53,7 +55,7 @@
 
 ## Game data
 
-Skill, item, talent and stat values were extracted from the game's own data files. Item locations come from the game's level data, plus the [Fextralife](https://divinityoriginalsin2.wiki.fextralife.com/) and [dos2.wiki](https://dos2.wiki/) item pages: 195 of the 215 uniques list who drops them, which chest, which trader or which quest. Rolled gear in the guide and the Gear tab lists the traders that sell gear in each act. ### How damage is calculated
+Skill, item, talent and stat values, skill book levels and crafting recipes were extracted from the game's own data files. Item locations come from the game's level data, plus the [Fextralife](https://divinityoriginalsin2.wiki.fextralife.com/) and [dos2.wiki](https://dos2.wiki/) item pages: 195 of the 215 uniques list who drops them, which chest, which trader or which quest. Rolled gear in the guide and the Gear tab lists the traders that sell gear in each act. ### How damage is calculated
 
 Damage numbers follow the engine's formulas (as documented in Norbyte's Script Extender, `Game.Math.lua`) with the constants from the game's `Data.txt`:
 
